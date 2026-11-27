@@ -23,7 +23,7 @@
    ・フォームを送信した印（esj_submitted）があるときだけ送る＝URLを直接開いた人・ボットは数えない
    ・申込ごとの番号（transaction_id＝送信時に作る esj_tid）を付ける＝再読み込み等で2回送ってもGoogle側で1件にまとまる
    ・「送信済み」の印は、Googleに実際に届いたとき（event_callback）だけ付ける＝タグの読み込みに失敗しても再読み込みで送り直せる
-   ・ブラウザの保存機能が使えないときだけ、直前のページが同じサイトのこのLPかで判断（番号は10分単位）
+   ・ブラウザの保存機能が使えないときは送らない（2026-11-27〜。ボットと見分けられないため）
    ★ send_to の「AW-…/…」（ID/変換ラベル）は search-apply.sh で差し込む */
 (function(){
   var ss=null; try{ ss=window.sessionStorage; ss.setItem('esj_t','1'); ss.removeItem('esj_t'); }catch(_){ ss=null; }
@@ -36,9 +36,9 @@
     tid=get('esj_tid');
     if(!tid){ tid='t'+Date.now().toString(36); set('esj_tid',tid); }
   }else{
-    var r=document.referrer||'';
-    if(r.indexOf(location.origin+'/ethical/search/')!==0 || /thanks\.html/.test(r)) return;
-    tid='nostore-'+Math.floor(Date.now()/600000);
+    /* 2026-11-27 ブラウザの保存機能が使えないときは送らない（ボットもLP→このページへ移動するため、直前のページでは見分けられない。
+       Googleに偽の成果を学習させないことを優先。該当する本物の申込はダッシュボード・Discordで数える） */
+    return;
   }
   gtag('event', 'conversion', {
     'send_to': 'AW-18555547006/tivDCNSA8bEdEP7a_I9F',
