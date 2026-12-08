@@ -16,7 +16,7 @@
   ttq.load('DBCNLV3C77UASCMGF5V0');   /* ← ★ここをTikTok広告マネージャで発行したピクセルID(数字)に置き換える */
   ttq.page();
   /* 本物の送信のときだけ成果(SubmitForm)を送る。ボット判定で来た場合は eth_submitted が無いので送らない＝TikTokに偽の成果を学習させない */
-  try{ if(sessionStorage.getItem('eth_submitted')==='1'){ ttq.track('SubmitForm'); sessionStorage.removeItem('eth_submitted'); } }catch(_){ ttq.track('SubmitForm'); }
+  try{ if(sessionStorage.getItem('eth_submitted')==='1'){ ttq.track('SubmitForm'); sessionStorage.removeItem('eth_submitted'); } }catch(_){ /* 保存領域が読めないときは本物か判定できないので送らない（偽の成果を学習させない） */ }
 }(window, document, 'ttq');
 </script>
 <!-- End TikTok Pixel Code -->
