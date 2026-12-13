@@ -391,6 +391,288 @@ footer .fnav a:hover{color:var(--ink);border-color:var(--hair)}
 .pk-sound{border:none;cursor:pointer;font-family:var(--sans);top:12px;bottom:auto!important}
 .pk-sound:hover{background:rgba(0,0,0,.72)}
 .reqform .f-nosales{font-size:11.5px;color:var(--dim);letter-spacing:.02em;margin-top:-2px}
+
+/* ===================== 予約欄（見本） ===================== */
+:root{--line:#06c755;--ok:#12a36b;--warn:#ff5a7a;--soft:#f2f8fc;--soft2:#e6f3fb;--bd:#dbe8f1}
+.mock-badge{position:fixed;right:12px;top:calc(72px + env(safe-area-inset-top));z-index:95;background:rgba(15,34,51,.78);color:#fff;font:600 10px "Noto Sans JP";letter-spacing:.06em;padding:4px 10px;border-radius:99px;pointer-events:none;white-space:nowrap;backdrop-filter:blur(6px)}
+.mock-badge b{color:#7fd0ff;font-weight:700}
+
+/* ヘッダー・ヒーローの予約ボタン */
+.nav-cta.bk{display:inline-flex;align-items:center;gap:6px}
+.nav-cta.bk::after,.nav-cta.bk .dlic{display:none!important}
+.nav-cta.bk::before{content:"";width:7px;height:7px;border-radius:50%;background:#7dffb4;box-shadow:0 0 0 0 rgba(125,255,180,.7);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(125,255,180,.7)}70%{box-shadow:0 0 0 8px rgba(125,255,180,0)}100%{box-shadow:0 0 0 0 rgba(125,255,180,0)}}
+.hero-cta.bk{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;padding-right:56px;position:relative}
+.hero-cta.bk small{font-size:11px;font-weight:500;letter-spacing:.06em;opacity:.85}
+.hero-cta.bk .arr{position:absolute;right:20px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.hero-cta.bk .arr::after{content:"";width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(-1px,-1px)}
+.hero-sub{display:block;margin-top:14px;font-size:12px;color:rgba(255,255,255,.72);text-decoration:underline;text-underline-offset:3px;letter-spacing:.06em}
+.hero-slot{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 12px 7px 10px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:12px;color:rgba(255,255,255,.9);letter-spacing:.04em}
+.hero-slot i{width:7px;height:7px;border-radius:50%;background:#7dffb4;animation:pulse 2s infinite}
+.hero-slot b{font-family:var(--lora);font-weight:600}
+
+/* ===== LP内の予約セクション ===== */
+.book{position:relative;padding:96px clamp(18px,5vw,40px) 110px;background:linear-gradient(180deg,#fff 0%,var(--soft) 30%,#fff 100%);overflow:hidden}
+.book .ghost{position:absolute;top:24px;left:50%;transform:translateX(-50%);font:600 clamp(70px,22vw,180px)/1 var(--lora);letter-spacing:.06em;color:rgba(47,155,224,.06);pointer-events:none;white-space:nowrap}
+.book-in{position:relative;max-width:520px;margin:0 auto}
+.book .eyeb{font:600 11px var(--lora);letter-spacing:.3em;color:var(--key);text-transform:uppercase}
+.book h2{margin-top:10px;font-family:var(--serif);font-weight:800;font-size:clamp(28px,7.6vw,40px);line-height:1.32;letter-spacing:.01em}
+.book h2 em{font-style:normal;background:linear-gradient(transparent 62%,#fff27a 62%)}
+.book .lead2{margin-top:12px;font-size:14px;color:var(--dim);line-height:1.8}
+
+.host{margin-top:22px;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--bd);border-radius:20px;padding:14px 16px;box-shadow:0 18px 40px -30px rgba(47,155,224,.6)}
+.host img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--bd)}
+.host small{display:block;font-size:11px;color:var(--dim);letter-spacing:.06em}
+.host strong{display:block;font-size:16px;font-weight:700;letter-spacing:.06em}
+.host .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.host .tags span{font-size:10.5px;font-weight:600;color:#0b6f9c;background:var(--soft2);border-radius:99px;padding:2px 9px;letter-spacing:.02em}
+
+.gets{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gets div{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px 8px 10px;text-align:center}
+.gets b{display:block;font:700 18px var(--lora);color:var(--key)}
+.gets span{display:block;font-size:11px;line-height:1.5;color:var(--ink);font-weight:600;margin-top:3px;letter-spacing:.02em}
+
+/* 予約カード（LP内・シート内で共通） */
+.bcard{margin-top:22px;background:#fff;border-radius:26px;padding:18px 16px 16px;box-shadow:0 30px 60px -36px rgba(15,34,51,.45),0 0 0 1px var(--bd)}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px}
+.bhead h3{font-size:15px;font-weight:700;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+.bhead h3 i{width:22px;height:22px;border-radius:50%;background:var(--key);color:#fff;font:700 12px/22px var(--lora);text-align:center;font-style:normal}
+.bhead .soon{font-size:11.5px;color:var(--ok);font-weight:700;display:flex;align-items:center;gap:6px;letter-spacing:.02em}
+.bhead .soon::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulseg 2s infinite}
+@keyframes pulseg{0%{box-shadow:0 0 0 0 rgba(18,163,107,.5)}70%{box-shadow:0 0 0 7px rgba(18,163,107,0)}100%{box-shadow:0 0 0 0 rgba(18,163,107,0)}}
+.mon{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 8px}
+.mon b{font:600 13px var(--lora);letter-spacing:.14em;color:var(--dim)}
+.mon .nav{display:flex;gap:6px}
+.mon .nav button{width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:#fff;cursor:pointer;display:grid;place-items:center}
+.mon .nav button::after{content:"";width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+.mon .nav button.prev::after{transform:rotate(135deg)}
+.mon .nav button:disabled{opacity:.3}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 calc((100% - 40px)/6);min-width:50px;scroll-snap-align:start;border:1.5px solid transparent;background:var(--soft);border-radius:16px;padding:8px 2px 7px;text-align:center;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),background .18s,border-color .18s;-webkit-tap-highlight-color:transparent;font-family:inherit;color:inherit}
+.day small{display:block;font-size:10.5px;font-weight:700;color:var(--dim)}
+.day b{display:block;font:600 20px/1.2 var(--lora)}
+.day span{display:block;margin:4px auto 0;width:max-content;font-size:9.5px;font-weight:700;color:var(--ok);background:#e3f7ee;border-radius:99px;padding:0 6px;letter-spacing:0}
+.day span.few{color:#d6335a;background:#ffe9ee}
+.day.sat b{color:#2f6fd6}.day.sun b{color:#e5484d}
+.day.off{cursor:default;background:#f4f6f8;opacity:.55}
+.day.off span{color:#9aa5ae;background:transparent}
+.day.sel{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(-2px);box-shadow:0 12px 22px -12px rgba(15,34,51,.7)}
+.day.sel small,.day.sel b{color:#fff}
+.day.sel span{background:rgba(255,255,255,.16);color:#9ff0c8}
+.day.sel span.few{color:#ffb3c4}
+.tlabel{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px;font-size:12px;color:var(--dim);font-weight:600;letter-spacing:.04em}
+.tlabel b{color:var(--ink);font-weight:700}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tm{position:relative;border:1.5px solid var(--bd);background:#fff;border-radius:14px;min-height:50px;padding:7px 4px;text-align:center;cursor:pointer;font:600 17px var(--lora);color:var(--ink);transition:all .16s;-webkit-tap-highlight-color:transparent}
+.tm small{display:block;font:500 10px "Noto Sans JP";color:var(--dim);letter-spacing:0;margin-top:-1px}
+.tm:active{transform:scale(.97)}
+.tm.sel{background:var(--key);border-color:var(--key);color:#fff;box-shadow:0 10px 20px -10px rgba(47,155,224,.9)}
+.tm.sel small{color:#e3f4ff}
+.tm.full{cursor:default;color:#c4ced5;background:#f6f8f9;border-color:#eef2f4}
+.tm.full small{color:#c4ced5}
+.tm.hot::after{content:"人気";position:absolute;top:-7px;right:6px;font:700 9px "Noto Sans JP";color:#fff;background:var(--warn);padding:0 6px;border-radius:99px;line-height:15px}
+.tm.full::after{display:none}
+.tempty{grid-column:1/-1;text-align:center;font-size:13px;color:var(--dim);background:var(--soft);border-radius:14px;padding:16px}
+.bnote{margin-top:12px;font-size:11.5px;color:var(--dim);line-height:1.7;text-align:center}
+.bnote a{color:var(--key);text-decoration:underline;text-underline-offset:3px}
+.alt{display:flex;gap:8px;margin-top:14px}
+.alt a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;border:1.5px solid var(--bd);background:#fff;border-radius:14px;padding:12px 8px;font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+.alt a.ln{border-color:#bfe9cf;color:#079a45}
+.alt a svg{flex:none}
+.trust2{margin-top:18px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--dim)}
+.trust2 span{display:flex;align-items:center;gap:5px}
+.trust2 span::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--key) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3.2' d='M5 12.5l4.2 4L19 7'/%3E%3C/svg%3E") center/10px no-repeat}
+
+/* ===== 下の固定バー（予約） ===== */
+.sticky.bk{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.97) 40%)}
+.sticky.bk a{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:10px 10px 10px 22px;background:var(--ink);letter-spacing:.06em;box-shadow:0 18px 40px -16px rgba(15,34,51,.7)}
+.sticky.bk a .t{display:block;font-size:14px;font-weight:700}
+.sticky.bk a .t span{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:500;opacity:.8;margin-top:2px;letter-spacing:.04em}
+.sticky.bk a .t span::before{content:"";width:6px;height:6px;border-radius:50%;background:#7dffb4;animation:pulse 2s infinite}
+.sticky.bk a .go{flex:none;background:var(--key);border-radius:99px;padding:11px 16px;font-size:12.5px;font-weight:700;letter-spacing:.06em;display:flex;align-items:center;gap:6px}
+.sticky.bk a .go::after{content:"";width:6px;height:6px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+
+/* ===== 予約シート（下から出る） ===== */
+.sh-bg{position:fixed;inset:0;z-index:500;background:rgba(9,20,31,.5);opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}
+.sh-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:510;max-width:560px;margin:0 auto;height:min(92svh,820px);background:#fff;border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.9,.2,1);display:flex;flex-direction:column;box-shadow:0 -20px 60px -20px rgba(0,0,0,.4)}
+.sheet.on{transform:none}
+.sheet .grab{flex:none;padding:10px 0 4px;display:flex;justify-content:center;cursor:grab;touch-action:none}
+.sheet .grab i{width:40px;height:5px;border-radius:99px;background:#d6dee4}
+.shd{flex:none;display:flex;align-items:center;gap:10px;padding:4px 16px 12px;border-bottom:1px solid #eef2f5}
+.shd .back,.shd .x{width:36px;height:36px;border-radius:50%;border:none;background:var(--soft);cursor:pointer;display:grid;place-items:center;flex:none}
+.shd .back::after{content:"";width:8px;height:8px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) translate(1px,-1px)}
+.shd .back[hidden]{display:block;visibility:hidden}
+.shd .x::before,.shd .x::after{content:"";position:absolute;width:14px;height:2px;background:var(--ink);border-radius:2px}
+.shd .x{position:relative}
+.shd .x::before{transform:rotate(45deg)}.shd .x::after{transform:rotate(-45deg)}
+.shd .tt{flex:1;text-align:center}
+.shd .tt b{display:block;font-size:14.5px;font-weight:700;letter-spacing:.06em}
+.prog{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.prog i{width:22px;height:4px;border-radius:99px;background:#e1e8ed;transition:background .3s,width .3s}
+.prog i.on{background:var(--key);width:34px}
+.prog i.done{background:var(--ink)}
+.sbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 16px 24px}
+.sfoot{flex:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eef2f5;background:rgba(255,255,255,.96)}
+.pane{display:none;animation:paneIn .38s cubic-bezier(.2,.9,.2,1)}
+.pane.on{display:block}
+@keyframes paneIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.pane.back-anim{animation:paneBack .38s cubic-bezier(.2,.9,.2,1)}
+@keyframes paneBack{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.sheet .bcard{margin-top:0;box-shadow:none;padding:0}
+.cta-main{width:100%;border:none;border-radius:16px;background:var(--ink);color:#fff;font:700 15.5px "Noto Sans JP";letter-spacing:.08em;padding:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;transition:transform .15s,opacity .2s}
+.cta-main small{font-size:11px;font-weight:500;opacity:.75;letter-spacing:.04em}
+.cta-main:active{transform:scale(.985)}
+.cta-main:disabled{background:#c9d3da;cursor:default}
+.cta-main.blue{background:var(--key);box-shadow:0 14px 28px -14px rgba(47,155,224,.9)}
+.cta-main.line{background:var(--line);box-shadow:0 14px 28px -14px rgba(6,199,85,.9);flex-direction:row;justify-content:center;gap:10px}
+.cta-main.line span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.35;text-align:left}
+
+/* 選んだ日時のチップ */
+.pick{display:flex;align-items:center;gap:12px;background:var(--soft);border:1px solid var(--bd);border-radius:18px;padding:12px 14px}
+.pick .ic{width:42px;height:42px;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 1px var(--bd)}
+.pick .ic small{font:600 9px var(--lora);color:#fff;background:var(--warn);width:100%;text-align:center;border-radius:12px 12px 0 0;letter-spacing:.1em}
+.pick .ic b{font:600 18px/1.2 var(--lora)}
+.pick .tx{flex:1;min-width:0}
+.pick .tx b{display:block;font-size:15px;font-weight:700;letter-spacing:.04em}
+.pick .tx span{display:block;font-size:11.5px;color:var(--dim)}
+.pick button{border:none;background:#fff;border-radius:99px;font:700 12px "Noto Sans JP";color:var(--key);padding:7px 12px;cursor:pointer;box-shadow:0 0 0 1px var(--bd)}
+.pick.doc .ic{background:var(--ink)}
+.pick.doc .ic::after{content:"";width:16px;height:20px;border:2px solid #fff;border-radius:3px}
+
+/* 入力 */
+.fm{margin-top:14px}
+.fl{position:relative;margin-top:10px}
+.fl input{width:100%;height:58px;border:1.5px solid var(--bd);border-radius:14px;padding:22px 14px 6px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none}
+.fl label{position:absolute;left:15px;top:18px;font-size:14.5px;color:#8a98a5;pointer-events:none;transition:all .16s;letter-spacing:.02em}
+.fl label em{font-style:normal;font-size:10px;color:var(--warn);font-weight:700;margin-left:4px}
+.fl input:focus{outline:none;border-color:var(--key);box-shadow:0 0 0 4px rgba(47,155,224,.14)}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label{top:7px;font-size:11px;color:var(--key);font-weight:700}
+.fl .ok{position:absolute;right:14px;top:20px;width:18px;height:18px;border-radius:50%;background:var(--ok);opacity:0;transform:scale(.6);transition:all .2s}
+.fl .ok::after{content:"";position:absolute;left:5px;top:3px;width:5px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+.fl.good .ok{opacity:1;transform:none}
+.fl.bad input{border-color:#f3a4a6;background:#fff8f8}
+.fl .er{display:none;font-size:11.5px;color:#e5484d;margin:4px 2px 0}
+.fl.bad .er{display:block}
+.more{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--key);background:none;border:none;cursor:pointer;padding:4px 2px}
+.more::before{content:"+";width:20px;height:20px;border-radius:50%;background:var(--soft2);display:grid;place-items:center;font:600 15px/1 var(--lora)}
+.legal{margin-top:14px;font-size:11px;color:var(--dim);line-height:1.7}
+.legal a{color:var(--key);text-decoration:underline}
+.autofill{display:block;background:#fffbe6;border:1px solid #f4e3a3;border-radius:12px;padding:9px 12px;font-size:11.5px;color:#6b5a14;margin-top:12px;line-height:1.5}
+.autofill b{font-weight:700}
+
+/* 完了 */
+.done{text-align:center;padding-top:6px}
+.check2{width:76px;height:76px;margin:6px auto 14px;border-radius:50%;background:var(--ok);display:grid;place-items:center;box-shadow:0 18px 36px -14px rgba(18,163,107,.8);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.check2 svg{width:38px;height:38px}
+.check2 path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .25s forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font-size:21px;font-weight:800;letter-spacing:.04em}
+.done p.s{font-size:13px;color:var(--dim);margin-top:4px}
+.ticket{position:relative;margin:18px 0 0;text-align:left;background:linear-gradient(135deg,#0f2233,#1b3b57);color:#fff;border-radius:20px;padding:18px 18px 16px;overflow:hidden}
+.ticket::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(127,208,255,.35),transparent 70%)}
+.ticket small{display:block;font:600 10px var(--lora);letter-spacing:.24em;color:#7fd0ff}
+.ticket .dt{font:600 24px/1.25 var(--lora);margin-top:4px;letter-spacing:.02em}
+.ticket .dt span{font:700 14px "Noto Sans JP";margin-left:4px}
+.ticket ul{list-style:none;margin-top:10px;display:grid;gap:5px;font-size:12.5px;color:rgba(255,255,255,.86)}
+.ticket li{display:flex;gap:8px}
+.ticket li b{flex:none;width:52px;color:rgba(255,255,255,.55);font-weight:500}
+.ticket .no{position:absolute;right:16px;bottom:14px;font:600 11px var(--lora);letter-spacing:.12em;color:rgba(255,255,255,.55)}
+.lineup{margin-top:16px;border:2px solid #bdebd0;background:#f1fbf5;border-radius:20px;padding:14px 14px 12px;text-align:left}
+.lineup .h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:#067a37}
+.lineup .h em{font-style:normal;font-size:10px;font-weight:700;color:#fff;background:var(--warn);border-radius:99px;padding:1px 8px}
+.lineup ul{list-style:none;margin:8px 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lineup li{font-size:11.5px;font-weight:600;color:#2d5a40;background:#fff;border-radius:10px;padding:6px 8px;display:flex;align-items:center;gap:6px}
+.lineup li i{width:6px;height:6px;border-radius:50%;background:var(--line);flex:none}
+.cal2{display:flex;gap:8px;margin-top:12px}
+.cal2 a{flex:1;border:1.5px solid var(--bd);border-radius:12px;padding:10px 6px;font-size:12px;font-weight:700;text-align:center;color:var(--ink)}
+.done .mail{margin-top:12px;font-size:11.5px;color:var(--dim)}
+
+/* ===== LINEの見本（全画面） ===== */
+.lm{position:fixed;inset:0;z-index:700;background:#8cabd8;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.2,1)}
+.lm.on{transform:none}
+.lm-top{flex:none;background:#2f3a4d;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;display:flex;align-items:center;gap:10px}
+.lm-top button{border:none;background:none;color:#fff;font-size:22px;width:32px;cursor:pointer}
+.lm-top .nm{flex:1;min-width:0}
+.lm-top .nm b{display:block;font-size:15px;font-weight:700}
+.lm-top .nm small{display:block;font-size:10.5px;opacity:.7}
+.lm-note{flex:none;background:#fff8d6;color:#6b5a14;font-size:11.5px;text-align:center;padding:7px 10px;font-weight:600}
+.lm-body{flex:1;overflow-y:auto;padding:14px 12px 30px;-webkit-overflow-scrolling:touch}
+.lm-day{text-align:center;margin:16px 0 10px}
+.lm-day span{display:inline-block;background:rgba(0,0,0,.18);color:#fff;font-size:11px;font-weight:600;border-radius:99px;padding:3px 12px}
+.lm-row{display:flex;gap:8px;align-items:flex-start;margin-top:10px;opacity:0;transform:translateY(10px);transition:all .4s}
+.lm-row.in{opacity:1;transform:none}
+.lm-av{width:36px;height:36px;border-radius:50%;background:#fff url(icons/icon-192.png) center/cover;flex:none}
+.lm-msg{max-width:78%}
+.lm-msg .who{font-size:10.5px;color:#fff;margin:0 0 3px 2px;opacity:.9}
+.bub{background:#fff;border-radius:18px;padding:10px 13px;font-size:13.5px;line-height:1.6;color:#111;white-space:pre-line}
+.lm-t{font-size:9.5px;color:rgba(255,255,255,.85);align-self:flex-end;margin-left:2px}
+.flex{background:#fff;border-radius:18px;overflow:hidden;width:250px}
+.flex .fh{background:linear-gradient(135deg,#0f2233,#1d4a6e);color:#fff;padding:13px 14px}
+.flex .fh small{display:block;font:600 9.5px var(--lora);letter-spacing:.2em;color:#7fd0ff}
+.flex .fh b{display:block;font:600 19px/1.3 var(--lora);margin-top:3px}
+.flex .fh b span{font:700 12px "Noto Sans JP"}
+.flex .fb{padding:10px 14px 4px;font-size:12px;color:#444;line-height:1.7}
+.flex .fb div{display:flex;gap:8px}
+.flex .fb div em{font-style:normal;color:#999;width:40px;flex:none}
+.flex .fbt{padding:8px 10px 10px;display:grid;gap:6px}
+.flex .fbt span{display:block;text-align:center;border-radius:10px;padding:8px;font-size:12.5px;font-weight:700;color:#2f9be0;background:#f0f7fc}
+.flex .fbt span.g{background:var(--line);color:#fff}
+.flex.warn .fh{background:linear-gradient(135deg,#ff5a7a,#ff8a5a)}
+.flex.warn .fh small{color:#fff}
+.qr{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0 44px}
+.qr span{background:#fff;border:1px solid #d7dee6;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;color:#2f9be0}
+.lm-end.lm-row{display:block}
+.lm-end{margin:22px auto 0;max-width:330px;background:rgba(255,255,255,.95);border-radius:16px;padding:12px 14px;font-size:12px;color:#33414e;line-height:1.7}
+.lm-end b{color:#0f2233}
+
+@media (min-width:769px){
+  .book{padding-top:120px}
+  .sticky.bk{background:none}
+  .sticky.bk a{padding:10px 10px 10px 26px;max-width:460px;width:460px}
+  .lm{max-width:430px;left:auto;right:24px;top:24px;bottom:24px;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== 本番の予約欄で足した部品（2026-12-13） ===== */
+.bk-load{display:flex;align-items:center;gap:6px;padding:26px 4px 22px;color:var(--dim);font-size:12.5px}
+.bk-load i{width:8px;height:8px;border-radius:50%;background:var(--key);opacity:.25;animation:bkdot 1s infinite}
+.bk-load i:nth-child(2){animation-delay:.15s}.bk-load i:nth-child(3){animation-delay:.3s}
+.bk-load span{margin-left:6px}
+@keyframes bkdot{0%,100%{opacity:.25;transform:none}50%{opacity:1;transform:translateY(-3px)}}
+.bk-err{padding:16px 4px 6px;text-align:left}
+.bk-err b{display:block;font-size:14.5px;color:var(--ink)}
+.bk-err p{font-size:12.5px;color:var(--dim);line-height:1.7;margin-top:6px}
+.bk-err a,.bk-err button{display:inline-flex;margin:12px 8px 0 0;padding:10px 16px;border-radius:12px;font:700 13px "Noto Sans JP";border:1.5px solid var(--bd);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+.bk-err a{background:var(--ink);border-color:var(--ink);color:#fff}
+.fl.ta textarea{width:100%;min-height:92px;border:1.5px solid var(--bd);border-radius:14px;padding:24px 14px 10px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff;resize:vertical;line-height:1.6;-webkit-appearance:none}
+.fl.ta textarea:focus{outline:none;border-color:var(--key);box-shadow:0 0 0 4px rgba(47,155,224,.14)}
+.fl.ta textarea:focus+label,.fl.ta textarea:not(:placeholder-shown)+label{top:7px;font-size:11px;color:var(--key);font-weight:700}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 13px;border:1.5px solid var(--bd);border-radius:14px;background:var(--soft);cursor:pointer;transition:border-color .15s,background .15s}
+.consent input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--key)}
+.consent span{font-size:13px;line-height:1.55;color:var(--ink)}
+.consent b{font-weight:700}
+.consent em{font-style:normal;font-size:10px;color:var(--warn);font-weight:700;margin-left:4px}
+.consent small{display:block;font-size:11.2px;color:var(--dim);margin-top:4px;line-height:1.6}
+.consent.bad{border-color:#f3a4a6;background:#fff8f8}
+.consent:has(input:checked){border-color:var(--key);background:#f3faff}
+.bk-info{margin-top:14px;text-align:left;background:var(--soft);border-radius:16px;padding:12px 14px;display:grid;gap:7px}
+.bk-info p{font-size:12.3px;line-height:1.65;color:var(--ink)}
+.bk-info b{font-weight:700}
+.bk-oa{font-size:11.5px;color:var(--dim);margin-top:8px}
+.bk-oa a{color:var(--line);font-weight:700;text-decoration:underline}
+.bk-toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:120;background:rgba(15,34,51,.94);color:#fff;font:600 13px/1.5 "Noto Sans JP";padding:11px 16px;border-radius:14px;max-width:86vw;text-align:center;transition:all .25s;pointer-events:none}
+.bk-toast.on{opacity:1;transform:translate(-50%,0)}
+.docbox{margin-top:18px;border:1.5px solid var(--bd);border-radius:18px;background:#fff;overflow:hidden}
+.docbox summary{list-style:none;cursor:pointer;padding:14px 16px;font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.docbox summary::-webkit-details-marker{display:none}
+.docbox summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+.docbox[open] summary::after{transform:rotate(-135deg)}
+.docbox .reqform{margin:0;padding:4px 16px 18px;box-shadow:none;border:none;background:none}
+.test-badge{position:fixed;right:12px;top:calc(72px + env(safe-area-inset-top));z-index:95;background:rgba(255,90,122,.92);color:#fff;font:700 10px "Noto Sans JP";letter-spacing:.04em;padding:4px 10px;border-radius:99px;pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -398,7 +680,7 @@ footer .fnav a:hover{color:var(--ink);border-color:var(--hair)}
 
 <header id="hd">
   <div class="logo">ETHICAL</div>
-  <a href="#cta" class="nav-cta">資料請求</a>
+  <a href="#" class="nav-cta bk" data-open="book">無料相談を予約</a>
 </header>
 
 <!-- ===== ヒーロー ===== -->
@@ -415,8 +697,9 @@ footer .fnav a:hover{color:var(--ink);border-color:var(--hair)}
       <span class="b">拡散は、<i>ETHICAL</i>が</span>
     </h1>
     <p class="lead">集客・採用につなげる、TikTok運用代行。</p>
-    <a href="#cta" class="hero-cta fade in">資料請求する<span class="dlic" aria-hidden="true"></span></a>
-    <p class="hero-note fade in">資料は無料でお送りします・しつこい営業はいたしません</p>
+    <a href="#" class="hero-cta bk fade in" data-open="book">無料相談の日時を選ぶ<small>代表が直接・オンライン60分・無料</small><span class="arr" aria-hidden="true"></span></a>
+    <div class="hero-slot fade in"><i></i>最短 <b data-soonest>—</b> から空きあり</div>
+    <a href="#" class="hero-sub fade in" data-open="doc">先に資料だけ受け取る</a>
     <button class="play fade in" id="playBtn" hidden><span class="ic">▶</span> ブランドムービーを見る</button>
   </div>
   <div class="down">SCROLL</div>
@@ -442,7 +725,7 @@ footer .fnav a:hover{color:var(--ink);border-color:var(--hair)}
         <p class="pk-txt">担当したショート動画11本で、TikTokとInstagramの合計再生回数は約968万回（1本あたり平均 約88万回）。「ナイトルーティン」の動画は、Instagramだけで227万回再生されています。</p>
         <p class="pk-note">※2026年10月8日時点の実数（TikTok・Instagramの合計）。成果を保証するものではありません。</p>
         <p class="pk-meta"><span><b>業種</b>コンサル</span><span><b>目的</b>集客</span></p>
-        <a href="#cta" class="pk-cta">資料請求・無料相談<span class="dlic" aria-hidden="true"></span></a>
+        <a href="#" class="pk-cta" data-open="book">林様と同じ相談を予約する<span class="dlic" aria-hidden="true"></span></a>
       </div>
     </div>
   </div>
@@ -543,14 +826,36 @@ b.addEventListener('click',function(){if(v.muted){v.muted=false;v.currentTime=0;
   </div>
 </section>
 
-<!-- ===== 最終CTA ===== -->
-<section class="final" id="cta">
-  <div class="ghost">DOC</div>
-  <h2 class="fade">まずは、無料の<br>資料請求から</h2>
-  <p class="fade">サービス内容・料金・支援事例をまとめた資料を、無料でお送りします。</p>
-  <!-- ▼ フォーム送信先：Formspree / Googleフォーム / GAS 等のエンドポイントURLを action に設定してください。
-       未設定でも、送信すると thanks.html（サンクスページ）へ遷移します（下部の送信スクリプト参照）。 -->
-  <form class="reqform fade" id="reqForm" action="" method="POST" novalidate>
+<!-- ===== 無料相談の予約（LP内） ===== -->
+<section class="book" id="cta">
+  <div class="ghost">BOOK</div>
+  <div class="book-in">
+    <p class="eyeb fade">Free Consultation</p>
+    <h2 class="fade">スマホで<em>1分</em>、<br>無料相談を予約</h2>
+    <p class="lead2 fade">代表の荻原が、あなたのアカウントを見ながら直接お話しします。日時を選んで、4項目を入れるだけです。</p>
+
+    <div class="host fade">
+      <img src="img/ceo.jpg" alt="代表取締役 荻原 空" width="58" height="58" loading="lazy">
+      <div>
+        <small>担当</small>
+        <strong>代表取締役　荻原 空</strong>
+        <div class="tags"><span>オンライン（Zoom）</span><span>約60分</span><span>無料</span></div>
+      </div>
+    </div>
+
+    <div class="gets fade">
+      <div><b>01</b><span>今の発信の<br>伸びしろ診断</span></div>
+      <div><b>02</b><span>業界の勝ち<br>パターン共有</span></div>
+      <div><b>03</b><span>費用と進め方<br>のご説明</span></div>
+    </div>
+
+    <div class="bcard fade" id="inlineCal"></div>
+
+    <div class="alt fade">
+      <a href="#" data-open="doc"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>先に資料だけ受け取る</a>
+      <a href="https://x85-131-252-8.static.xvps.ne.jp/eline/go/lpchat" class="ln" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>LINEで希望日を伝える</a>
+    </div>
+    <details class="docbox" id="docBox"><summary>資料だけ受け取る・電話で日程を決めたい方はこちら</summary><form class="reqform" id="reqForm" action="" method="POST" novalidate>
     <div class="field"><label for="f-name">お名前<span class="req">必須</span></label><input id="f-name" type="text" name="name" required autocomplete="name" placeholder="例) 新宿 太郎"></div>
     <div class="field"><label for="f-company">会社名・屋号<span class="req">必須</span></label><input id="f-company" type="text" name="company" required autocomplete="organization" placeholder="例) エシカル・スカイジャパン株式会社">
       <p class="f-hint">※個人の方は「個人」とご記入ください</p></div>
@@ -565,9 +870,11 @@ b.addEventListener('click',function(){if(v.muted){v.muted=false;v.currentTime=0;
     <div class="hpf" aria-hidden="true" style="position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden"><label>FAX番号<input type="text" name="fax" tabindex="-1" autocomplete="off"></label></div>
     <button type="submit">資料を受け取る</button>
     <p class="form-note">※ご入力いただいた情報は、当社のプライバシーポリシーに基づき適切に管理いたします。</p>
-  </form>
-  <p class="cta-trust fade">支援実績 <b>100件以上</b>　|　月<b>500本超</b>のショート動画を分析　|　資料は無料・30秒で申し込み</p>
+  </form></details>
+    <div class="trust2 fade"><span>しつこい営業なし</span><span>日程の変更もOK</span><span>前日・当日にLINEでお知らせ</span></div>
+  </div>
 </section>
+
 
 <footer>
   <div class="logo lora">ETHICAL</div>
@@ -576,13 +883,13 @@ b.addEventListener('click',function(){if(v.muted){v.muted=false;v.currentTime=0;
     <a href="https://ethicalskyjapan.com/" target="_blank" rel="noopener">公式サイト</a>
     <a href="https://ethicalskyjapan.com/company" target="_blank" rel="noopener">運営会社</a>
     <a href="privacy.html">プライバシーポリシー</a>
-    <a href="#cta">お問い合わせ</a>
+    <a href="#cta">無料相談の予約</a>
   </nav>
   <p style="margin-top:18px">© エシカル・スカイジャパン株式会社</p>
 </footer>
 
-<div class="sticky" id="sticky">
-  <a href="#cta">無料で資料請求する<span>サービス資料をお送りします・30秒</span></a>
+<div class="sticky bk" id="sticky">
+  <a href="#" data-open="book"><span class="t">無料相談を予約する<span>最短 <b data-soonest>—</b></span></span><span class="go">日時を選ぶ</span></a>
 </div>
 
 <!-- 動画モーダル -->
@@ -878,6 +1185,366 @@ lazyPosters();
   modal.addEventListener('click',e=>{if(e.target.classList.contains('modal-bg')||e.target.closest('.modal-close'))close()});
   addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
+</script>
+
+<!-- ===== 予約シート ===== -->
+<div class="sh-bg" id="shBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="grab" id="shGrab"><i></i></div>
+  <div class="shd">
+    <button class="back" id="shBack" aria-label="戻る" hidden></button>
+    <div class="tt"><b id="shTitle">日時を選ぶ</b><div class="prog" id="shProg"><i></i><i></i><i></i></div></div>
+    <button class="x" id="shClose" aria-label="閉じる"></button>
+  </div>
+  <div class="sbody" id="shBody">
+    <!-- 1 日時 -->
+    <div class="pane" data-pane="slot"><div class="bcard" id="sheetCal"></div></div>
+    <!-- 2 入力 -->
+    <div class="pane" data-pane="info">
+      <div class="pick" id="pickChip"></div>
+      <div class="autofill">スマホの<b>自動入力</b>が使えます。入力は4項目だけです。</div>
+      <form class="fm" id="bkForm" novalidate autocomplete="on">
+        <div class="fl"><input id="b-company" name="organization" autocomplete="organization" placeholder=" " required><label for="b-company">会社名・屋号<em>必須</em></label><i class="ok"></i><p class="er">会社名か屋号を入れてください（個人の方は「個人」）</p></div>
+        <div class="fl"><input id="b-name" name="name" autocomplete="name" placeholder=" " required><label for="b-name">お名前<em>必須</em></label><i class="ok"></i><p class="er">お名前を入れてください</p></div>
+        <div class="fl"><input id="b-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder=" " required><label for="b-email">メールアドレス<em>必須</em></label><i class="ok"></i><p class="er">メールアドレスの形を確認してください</p></div>
+        <div class="fl"><input id="b-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required><label for="b-tel">電話番号<em>必須</em></label><i class="ok"></i><p class="er">電話番号を確認してください</p></div>
+        <button type="button" class="more" id="moreBtn">SNSのリンク・ご相談内容を添える（任意）</button>
+        <div id="moreFl" hidden>
+          <div class="fl"><input id="b-link" name="url" type="url" inputmode="url" autocomplete="url" placeholder=" "><label for="b-link">TikTok・InstagramなどのURL</label><i class="ok"></i></div>
+          <div class="fl ta"><textarea id="b-note" name="note" rows="3" maxlength="500" placeholder=" "></textarea><label for="b-note">ご相談内容・当日聞きたいこと</label></div>
+        </div>
+        <label class="consent"><input type="checkbox" id="b-consent"><span><b>事前の確認のお電話に同意する</b><em>必須</em><small>当日に合わせたご提案のため、2日前〜開始前に担当者から2〜3分ほどお電話します。つながらない場合、当日は一般的なご案内のみになります。</small></span></label>
+        <div aria-hidden="true" style="position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden"><label>FAX番号<input type="text" id="b-fax" tabindex="-1" autocomplete="off"></label></div>
+        <p class="legal">送信すると<a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとみなします。しつこい営業はいたしません。</p>
+      </form>
+    </div>
+    <!-- 3 完了 -->
+    <div class="pane" data-pane="done">
+      <div class="done" id="doneBox"></div>
+    </div>
+  </div>
+  <div class="sfoot" id="shFoot">
+    <button class="cta-main" id="shNext" disabled>時間を選んでください</button>
+  </div>
+</div>
+
+<script>window.ESJ_BOOK={"eline": "https://x85-131-252-8.static.xvps.ne.jp/eline", "test": false, "lead": {"discord": "https://discord.com/api/webhooks/xxxx/yyyy", "emailjs": {"key": "C9CgtY7CQ_EiGWL8A", "service": "service_se9y32w", "template": "template_efiknmr"}, "gas": "https://script.google.com/macros/s/AKfycbyQO0hJbg5G7ncOZDwkG06yuWqgr2m4rblxHKfRGjooSVPwhtQZdcb45-0M_pUquV1p/exec", "gasToken": "ethical-lp-2026", "endpoint": "https://x85-131-252-8.static.xvps.ne.jp/ethical-lead", "partial": "https://x85-131-252-8.static.xvps.ne.jp/ethical-partial", "blockEmails": ["keroro@gmail.com", "alsok@gmail.com"], "blockPhones": ["08033664455", "08022216663"]}};</script>
+<script>
+/* ===== 広告LPの予約欄（本番の仕組み・2026-12-13）
+ * 空き枠：新公式LINEのサーバー /lpbook/slots（中身は今の bookrun の空き＝そらさんのカレンダーどおり）
+ * 予約　：/lpbook/book が bookrun に予約を入れる（Zoom・確認メール・社内通知は bookrun のまま）
+ * 申込み：今のLPの資料請求と同じ形で、Discord・お礼メール・シート・ダッシュボードへ（試験モードでは送らない）
+ * 設定は window.ESJ_BOOK（build.py が入れる） */
+(function(){
+  const CFG=window.ESJ_BOOK||{};
+  const ELINE=CFG.eline||'https://x85-131-252-8.static.xvps.ne.jp/eline';
+  const TEST=!!CFG.test;
+  const W=['日','月','火','水','木','金','土'];
+  const T_OPEN=Date.now();
+  const pad=n=>String(n).padStart(2,'0');
+  const J=iso=>{const d=new Date(Date.parse(iso)+9*3600e3);return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),w:d.getUTCDay(),hh:d.getUTCHours(),mi:d.getUTCMinutes(),key:d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate()};};
+  const hm=iso=>{const t=J(iso);return t.hh+':'+pad(t.mi);};
+  const dl=t=>t.m+'/'+t.d+'('+W[t.w]+')';
+  const slotLabel=s=>dl(J(s.s))+' '+hm(s.s)+'〜'+hm(s.e);
+  const keyOf=s=>s.s.replace('.000Z','Z')+'_'+s.e.replace('.000Z','Z');
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const qs=new URLSearchParams(location.search);
+  const SRC=['utm_campaign','utm_content'].map(k=>qs.get(k)?k.replace('utm_','')+'='+qs.get(k):'').filter(Boolean).join('&').slice(0,60);
+
+  const st={days:[],day:-1,dayKey:0,slot:null,step:'slot',mode:'book',state:'loading',done:null,busy:false,mins:60,inputFails:0};
+
+  /* ---------- 空き枠 ---------- */
+  function buildDays(slots){
+    const by=new Map();
+    slots.forEach(s=>{const k=J(s.s).key;if(!by.has(k))by.set(k,[]);by.get(k).push(s);});
+    const now=new Date(Date.now()+9*3600e3); // 日本時間の「明日」から
+    const start=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+1)-9*3600e3;
+    const lastKey=slots.length?J(slots[slots.length-1].s).key:0;
+    const days=[];
+    for(let i=0;i<21;i++){
+      const iso=new Date(start+i*86400e3+12*3600e3).toISOString(); // その日の昼（日付だけ使う）
+      const t=J(iso);
+      if(i>=7&&t.key>lastKey) break;
+      const list=by.get(t.key)||[];
+      days.push({t,slots:list});
+    }
+    // 明日より前（今日）の空きは出さない＝サーバー側で30分後以降に絞っている。今日の分があれば先頭に足す
+    const todayKey=J(new Date().toISOString()).key;
+    if(by.has(todayKey)) days.unshift({t:J(by.get(todayKey)[0].s),slots:by.get(todayKey)});
+    return days;
+  }
+  async function loadSlots(){
+    const first=st.state!=='ok';
+    if(first){ st.state='loading'; paintAll(); }
+    try{
+      const r=await fetch(ELINE+'/lpbook/slots',{cache:'no-store'});
+      const j=await r.json();
+      if(!j.ok) throw new Error('ng');
+      st.mins=j.mins||60;
+      st.days=buildDays(j.slots||[]);
+      const firstIdx=st.days.findIndex(d=>d.slots.length);
+      if(firstIdx<0){ st.state='empty'; }
+      else{
+        st.state='ok';
+        st.day=st.days.findIndex(d=>d.t.key===st.dayKey&&d.slots.length);
+        if(st.day<0){ st.day=firstIdx; }
+        st.dayKey=st.days[st.day].t.key;
+        if(st.slot && !st.days.some(d=>d.slots.some(s=>s.s===st.slot.s))) st.slot=null; // 埋まった枠は選び直し
+        const f=st.days[firstIdx].slots[0];
+        document.querySelectorAll('[data-soonest]').forEach(el=>{el.textContent=dl(J(f.s))+' '+hm(f.s)+'〜';});
+      }
+    }catch(_){ if(first) st.state='error'; else return; } // 2回目以降の読み込み失敗は、前の空きのまま
+    paintAll();
+  }
+
+  /* ---------- 日付＋時間の部品 ---------- */
+  function calHTML(){
+    if(st.state==='loading') return '<div class="bhead"><h3><i>1</i>日時を選ぶ</h3></div><div class="bk-load"><i></i><i></i><i></i><span>空き状況を読み込んでいます…</span></div>';
+    if(st.state==='error'||st.state==='empty') return '<div class="bhead"><h3><i>1</i>日時を選ぶ</h3></div><div class="bk-err"><b>'+(st.state==='empty'?'いま予約できる日時がありません':'空き状況を読み込めませんでした')+'</b><p>お手数ですが、下の申込みフォームからお申し込みください。担当者から日程のご連絡をします。</p><a href="#" data-open="doc">申込みフォームへ</a>'+(st.state==='error'?'<button type="button" data-reload>もう一度読み込む</button>':'')+'</div>';
+    const first=st.days.find(d=>d.slots.length);
+    return '<div class="bhead"><h3><i>1</i>日時を選ぶ</h3><span class="soon">最短 '+dl(first.t)+' '+hm(first.slots[0].s)+'〜</span></div>'+
+      '<div class="mon"><b>'+first.t.y+'.'+pad(first.t.m)+'</b><div class="nav"><button class="prev" aria-label="前へ" data-nav="-1"></button><button class="next" aria-label="次へ" data-nav="1"></button></div></div>'+
+      '<div class="days">'+st.days.map((x,i)=>{
+        const n=x.slots.length;
+        const cls=['day',x.t.w===6?'sat':'',x.t.w===0?'sun':'',n?'':'off',i===st.day?'sel':''].join(' ');
+        return '<button type="button" class="'+cls+'" data-day="'+i+'"'+(n?'':' disabled')+'><small>'+W[x.t.w]+'</small><b>'+x.t.d+'</b><span>'+(n?'○ 空き':'—')+'</span></button>';
+      }).join('')+'</div>'+
+      '<div class="tlabel"><span><b data-tday>'+dl(st.days[st.day].t)+'</b> の空き時間</span><span>約'+st.mins+'分</span></div>'+
+      '<div class="times">'+timesHTML()+'</div>'+
+      '<p class="bnote">合う日がないときは <a href="'+ELINE+'/go/lpchat" target="_blank" rel="noopener">LINEで希望日を伝える</a></p>';
+  }
+  function timesHTML(){
+    const x=st.days[st.day];
+    if(!x||!x.slots.length) return '<div class="tempty">この日は空きがありません</div>';
+    return x.slots.map(s=>'<button type="button" class="tm'+(st.slot&&st.slot.s===s.s?' sel':'')+'" data-s="'+s.s+'">'+hm(s.s)+'<small>〜'+hm(s.e)+'</small></button>').join('');
+  }
+  const cals=[];
+  function paintAll(){ cals.forEach(c=>{c.el.innerHTML=calHTML();}); if(sheet.classList.contains('on')) syncFoot(); }
+  function bindCal(el,where){
+    cals.push({el,where});
+    el.addEventListener('click',e=>{
+      if(e.target.closest('[data-reload]')){ loadSlots(); return; }
+      const dayB=e.target.closest('.day'), tmB=e.target.closest('.tm'), nav=e.target.closest('[data-nav]');
+      if(dayB&&!dayB.disabled){ st.day=+dayB.dataset.day; st.dayKey=st.days[st.day].t.key; st.slot=null; repaint(el); vib(); centerDay(el); syncFoot(); }
+      if(tmB){
+        st.slot=st.days[st.day].slots.find(s=>s.s===tmB.dataset.s)||null; repaint(el); vib();
+        if(where==='inline'){ setTimeout(()=>openSheet('book','info'),180); } else syncFoot();
+      }
+      if(nav){ const sc=el.querySelector('.days'); sc.scrollBy({left:(+nav.dataset.nav)*sc.clientWidth*0.9,behavior:'smooth'}); }
+    });
+  }
+  function repaint(el){
+    el.querySelectorAll('.day').forEach(b=>b.classList.toggle('sel',+b.dataset.day===st.day));
+    const t=el.querySelector('.times'); if(t) t.innerHTML=timesHTML();
+    const l=el.querySelector('[data-tday]'); if(l) l.textContent=dl(st.days[st.day].t);
+  }
+  function centerDay(root){const sc=root.querySelector('.days'),b=sc&&sc.querySelector('.day.sel');if(b)sc.scrollTo({left:b.offsetLeft-sc.clientWidth/2+b.clientWidth/2,behavior:'smooth'});}
+  function vib(){try{navigator.vibrate&&navigator.vibrate(8);}catch(_){}}
+
+  const inline=document.getElementById('inlineCal'), sheetCal=document.getElementById('sheetCal');
+  bindCal(inline,'inline'); bindCal(sheetCal,'sheet');
+
+  /* ---------- シート ---------- */
+  const sheet=document.getElementById('sheet'),bg=document.getElementById('shBg'),body=document.getElementById('shBody');
+  const nextB=document.getElementById('shNext'),backB=document.getElementById('shBack'),title=document.getElementById('shTitle');
+  const prog=[...document.querySelectorAll('#shProg i')];
+  const TITLES={slot:'日時を選ぶ',info:'お客さま情報',done:'予約完了'};
+  function show(step,dir){
+    st.step=step;
+    document.querySelectorAll('.pane').forEach(p=>{p.classList.toggle('on',p.dataset.pane===step);p.classList.toggle('back-anim',dir==='back'&&p.dataset.pane===step);});
+    title.textContent=step==='done'&&st.done&&st.done.kind==='request'?'受付完了':(step==='done'&&st.done&&st.done.kind==='dup'?'ご予約の確認':TITLES[step]);
+    const idx={slot:0,info:1,done:2}[step];
+    prog.forEach((p,i)=>{p.className=i<idx?'done':(i===idx?'on':'');});
+    backB.hidden=step!=='info';
+    if(step==='slot'){ sheetCal.innerHTML=calHTML(); setTimeout(()=>centerDay(sheetCal),60); }
+    if(step==='info') paintPick();
+    if(step==='done') paintDone();
+    body.scrollTop=0; syncFoot();
+  }
+  function syncFoot(){
+    nextB.className='cta-main';
+    if(st.step==='slot'){
+      nextB.disabled=!st.slot;
+      nextB.innerHTML=!st.slot?'時間を選んでください':'<span>'+slotLabel(st.slot).replace(/〜.*/,'〜')+' で次へ</span><small>あと少しの入力で予約が確定します</small>';
+      if(st.slot) nextB.classList.add('blue');
+    }else if(st.step==='info'){
+      nextB.disabled=st.busy; nextB.classList.add('blue');
+      nextB.innerHTML=st.busy?'<span>予約を確定しています…</span><small>数秒お待ちください</small>':'<span>この日時で予約を確定する</span><small>'+(st.slot?slotLabel(st.slot):'')+'・オンライン</small>';
+      nextB.style.opacity=formOk(false)?1:.92;
+    }else{
+      if(st.done&&st.done.line){
+        nextB.className='cta-main line';
+        nextB.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg><span><b>LINEでリマインドを受け取る</b><small style="font-weight:500;opacity:.9">予約番号を送るだけ・前日と当日にお知らせ</small></span>';
+      }else{ nextB.className='cta-main blue'; nextB.innerHTML='<span>閉じる</span>'; }
+      nextB.disabled=false;
+    }
+  }
+  function paintPick(){
+    const c=document.getElementById('pickChip');
+    if(!st.slot){ c.innerHTML=''; return; }
+    const t=J(st.slot.s);
+    c.className='pick';
+    c.innerHTML='<div class="ic"><small>'+t.m+'月</small><b>'+t.d+'</b></div><div class="tx"><b>'+esc(slotLabel(st.slot))+'</b><span>オンライン（Zoom）・代表 荻原</span></div><button type="button" id="chg">変更</button>';
+  }
+  document.getElementById('pickChip').addEventListener('click',e=>{ if(e.target.id==='chg') show('slot','back'); });
+  function openSheet(mode,step){
+    st.mode='book';
+    if(step==='info'&&!st.slot) step='slot';
+    sheet.classList.add('on'); bg.classList.add('on'); document.documentElement.style.overflow='hidden';
+    show(step||'slot');
+  }
+  function closeSheet(){ sheet.classList.remove('on'); bg.classList.remove('on'); document.documentElement.style.overflow=''; sheet.style.transform=''; if(st.step==='done'){ st.slot=null; loadSlots(); } }
+  bg.addEventListener('click',()=>{ if(!st.busy) closeSheet(); });
+  document.getElementById('shClose').addEventListener('click',()=>{ if(!st.busy) closeSheet(); });
+  backB.addEventListener('click',()=>{ if(!st.busy) show('slot','back'); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&!st.busy&&sheet.classList.contains('on')) closeSheet(); });
+  (function(){let y0=null,dy=0;const g=document.getElementById('shGrab');
+    g.addEventListener('pointerdown',e=>{if(st.busy)return;y0=e.clientY;dy=0;sheet.style.transition='none';g.setPointerCapture(e.pointerId);});
+    g.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);sheet.style.transform='translateY('+dy+'px)';});
+    g.addEventListener('pointerup',()=>{sheet.style.transition='';if(dy>120)closeSheet();else sheet.style.transform='';y0=null;});
+  })();
+
+  /* ---------- 入力 ---------- */
+  const F={company:'b-company',name:'b-name',email:'b-email',tel:'b-tel'};
+  const normTel=s=>{let x=String(s||'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[^\d+]/g,'');x=x.replace(/(?!^)\+/g,'');
+    if(x.startsWith('+81'))x='0'+x.slice(3).replace(/^0/,'');else if(/^81\d{9,10}$/.test(x))x='0'+x.slice(2);x=x.replace(/\D/g,'');
+    if(/^0[5789]0\d{8}$/.test(x))return x.slice(0,3)+'-'+x.slice(3,7)+'-'+x.slice(7);if(/^0\d{9}$/.test(x))return x.slice(0,2)+'-'+x.slice(2,6)+'-'+x.slice(6);return x||String(s||'').trim();};
+  const okFn={company:v=>v.trim().length>0,name:v=>v.trim().length>0,email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),tel:v=>/^0\d{9,10}$/.test(normTel(v).replace(/\D/g,''))};
+  const consentEl=document.getElementById('b-consent');
+  function formOk(mark){
+    let all=true;
+    for(const k in F){const el=document.getElementById(F[k]),fl=el.closest('.fl'),ok=okFn[k](el.value);
+      fl.classList.toggle('good',ok); if(mark) fl.classList.toggle('bad',!ok); if(!ok) all=false;}
+    const cbox=consentEl.closest('.consent'); if(mark) cbox.classList.toggle('bad',!consentEl.checked); if(!consentEl.checked) all=false;
+    return all;
+  }
+  Object.values(F).forEach(id=>{const el=document.getElementById(id);
+    el.addEventListener('input',()=>{el.closest('.fl').classList.remove('bad');syncFoot();partialSoon();});
+    el.addEventListener('blur',()=>{ if(id==='b-tel'&&el.value) el.value=normTel(el.value); formOk(false); syncFoot(); });
+  });
+  consentEl.addEventListener('change',()=>{consentEl.closest('.consent').classList.remove('bad');syncFoot();});
+  document.getElementById('moreBtn').addEventListener('click',e=>{e.currentTarget.hidden=true;const m=document.getElementById('moreFl');m.hidden=false;m.querySelector('input,textarea').focus();});
+  const val=id=>{const el=document.getElementById(id);return el?String(el.value||'').trim():'';};
+  const fields=()=>({company:val('b-company'),name:val('b-name'),email:val('b-email'),phone:normTel(val('b-tel')),link:val('b-link'),note:val('b-note')});
+
+  /* ---------- 申込みの記録（今のLPの資料請求と同じ送り先・同じ形） ---------- */
+  const L=CFG.lead||{};
+  let SID='';
+  try{ SID=sessionStorage.getItem('eth_sid')||''; if(!SID){ SID='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); sessionStorage.setItem('eth_sid',SID); } }catch(_){ SID='s'+Date.now().toString(36); }
+  const normP=s=>{let x=String(s||'').replace(/\D/g,'');if(x.startsWith('81'))x='0'+x.slice(2);return x;};
+  let _ps='',_pt=null;
+  function sendPartial(extra){
+    if(TEST||!L.partial) return;
+    const d=fields(); const p=Object.assign({sid:SID,name:d.name,company:d.company,email:d.email,phone:d.phone,link:d.link,source:'ethical-lp'},extra||{});
+    if(!p.email&&!p.phone&&!(extra&&extra.converted)) return;
+    const sig=[p.name,p.email,p.phone,p.link,p.converted?'1':''].join('|'); if(sig===_ps) return; _ps=sig;
+    try{ const blob=new Blob([JSON.stringify(p)],{type:'application/json'}); if(navigator.sendBeacon) navigator.sendBeacon(L.partial,blob); else fetch(L.partial,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}).catch(()=>{}); }catch(_){}
+  }
+  function partialSoon(){ clearTimeout(_pt); _pt=setTimeout(()=>sendPartial(),1500); }
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') sendPartial(); });
+  /* bot＝見えない罠欄が埋まっている・開いてから3秒未満・既知のいたずら目印 */
+  function isBot(d){ return !!val('b-fax') || Date.now()-T_OPEN<3000 || (L.blockEmails||[]).includes(d.email.toLowerCase()) || (L.blockPhones||[]).includes(normP(d.phone)); }
+  function sendLead(d,calltime,title){
+    if(TEST){ console.log('[試験モード] 申込みの記録は送りません',d,calltime); return; }
+    const one=v=>String(v||'').replace(/[\r\n]+/g,' ').trim();
+    if(isBot(d)){ if(L.endpoint) fetch(L.endpoint,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.name,company:d.company,email:d.email,phone:d.phone,link:d.link,source:'ethical-lp',sid:SID,hp:val('b-fax').slice(0,100),elapsed:Date.now()-T_OPEN})}).catch(()=>{}); return; }
+    const msg='📩 **'+title+'**\n▫️ お名前：'+one(d.name)+'\n▫️ 会社名・屋号：'+one(d.company)+'\n▫️ メール：'+one(d.email)+'\n▫️ 電話：'+one(d.phone)+'\n▫️ HP / SNS：'+(one(d.link)||'（未記入）')+'\n▫️ 無料相談希望：✅ 希望する\n▫️ 繋がりやすい時間帯：'+one(calltime)+(d.note?'\n▫️ ご相談内容：'+one(d.note).slice(0,300):'');
+    if(L.discord) fetch(L.discord,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'資料請求フォーム',content:'@everyone\n'+msg,allowed_mentions:{parse:['everyone']}})}).catch(()=>{});
+    if(L.emailjs&&L.emailjs.service) fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:L.emailjs.service,template_id:L.emailjs.template,user_id:L.emailjs.key,template_params:{name:d.name||'ご担当者',email:d.email,company:d.company,phone:d.phone,link:d.link}})}).catch(()=>{});
+    if(L.gas){ const b=new URLSearchParams(); b.append('token',L.gasToken||''); ['name','company','email','phone','link'].forEach(k=>b.append(k,d[k]||'')); b.append('nosales',''); b.append('consult','はい'); b.append('calltime',calltime); fetch(L.gas,{method:'POST',mode:'no-cors',keepalive:true,body:b}).catch(()=>{}); }
+    if(L.endpoint) fetch(L.endpoint,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.name,company:d.company,email:d.email,phone:d.phone,link:d.link,consult:'希望する',calltime:calltime,source:'ethical-lp',sid:SID})}).catch(()=>{});
+    sendPartial({converted:true});
+    try{ if(window.fbq&&!sessionStorage.getItem('eth_lp_lead')){ sessionStorage.setItem('eth_lp_lead','1'); fbq('track','Lead'); } }catch(_){ if(window.fbq) fbq('track','Lead'); }
+  }
+
+  /* ---------- 予約する ---------- */
+  nextB.addEventListener('click',async()=>{
+    if(st.busy) return;
+    if(st.step==='slot'&&st.slot) return show('info');
+    if(st.step==='info'){
+      const telEl=document.getElementById('b-tel'); if(telEl.value) telEl.value=normTel(telEl.value);
+      if(!formOk(true)){ const bad=document.querySelector('#bkForm .fl.bad input')||(!consentEl.checked?consentEl:null); if(bad){ bad.focus(); bad.scrollIntoView({block:'center',behavior:'smooth'}); } return; }
+      if(!st.slot){ return show('slot','back'); }
+      const d=fields(), slot=st.slot;
+      if(isBot(d)){ st.done={kind:'booked',slot,name:d.name}; sendLead(d,'（ボット判定）',''); return show('done'); } // いたずら・ボット：予約はしない
+      st.busy=true; syncFoot();
+      let res=null;
+      const ac=('AbortController' in window)?new AbortController():null; const tm=setTimeout(()=>{ try{ac&&ac.abort();}catch(_){ } },45000);
+      try{
+        const r=await fetch(ELINE+'/lpbook/book',{method:'POST',headers:{'Content-Type':'application/json'},signal:ac?ac.signal:undefined,body:JSON.stringify({slot:keyOf(slot),company:d.company,name:d.name,email:d.email,tel:d.phone,link:d.link,note:d.note,consent:consentEl.checked,hp:val('b-fax'),elapsed:Date.now()-T_OPEN,src:SRC,test:TEST})});
+        res=await r.json().catch(()=>null);
+      }catch(_){ res=null; }
+      clearTimeout(tm);
+      if(res&&res.ok&&res.quiet){ st.busy=false; st.done={kind:'booked',slot,name:d.name}; sendLead(d,'（ボット判定）',''); return show('done'); }
+      if(res&&res.ok){
+        st.busy=false;
+        st.done={kind:'booked',slot:{s:res.s,e:res.e},name:d.name,code:res.code,line:res.line,status:res.status,mode:res.mode};
+        sendLead(d,(res.status==='unknown'?'【LP内で予約・bookrun確認中】':'【LP内で予約済み】')+slotLabel({s:res.s,e:res.e})+'（予約番号 '+res.code+'）','新しい資料請求が届きました（LP内で無料相談を予約）');
+        try{ if(window.fbq) fbq('track','Schedule'); }catch(_){}
+        return show('done');
+      }
+      if(res&&res.reason==='taken'){ toast('その時間は、先ほど埋まってしまいました。別の時間をお選びください。'); st.slot=null; await loadSlots(); st.busy=false; return show('slot','back'); }
+      if(res&&res.reason==='dup'){ st.busy=false; st.done={kind:'dup',slot:st.slot,name:d.name,s:res.s}; return show('done'); }
+      if(res&&res.reason==='input'&&res.field&&st.inputFails<1){
+        st.busy=false; st.inputFails++;
+        const el=document.getElementById(F[res.field==='tel'?'tel':res.field]||'');
+        if(el){ el.closest('.fl').classList.add('bad'); el.focus(); } else if(res.field==='consent'){ consentEl.closest('.consent').classList.add('bad'); }
+        toast('入力内容をご確認ください。'); return syncFoot();
+      }
+      // 予約までは進めなかった（混雑・通信エラー・受付の一時停止など）：申込みとして受け付けて、担当者から日程を確認する
+      st.busy=false;
+      st.done={kind:'request',slot,name:d.name};
+      sendLead(d,'【LP予約が完了せず・要日程調整】希望 '+slotLabel(slot),'新しい資料請求が届きました（LP予約が完了せず・日程の確認が必要）');
+      return show('done');
+    }
+    if(st.step==='done'){
+      if(st.done&&st.done.line){ location.href=st.done.line; return; }
+      closeSheet();
+    }
+  });
+  function toast(t){ let el=document.getElementById('bkToast'); if(!el){ el=document.createElement('div'); el.id='bkToast'; el.className='bk-toast'; document.body.appendChild(el); } el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),4200); }
+
+  /* ---------- 完了画面 ---------- */
+  function gcalUrl(s,e){ const f=x=>new Date(x).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''); return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('【エシカル】無料相談（オンライン）')+'&dates='+f(s)+'/'+f(e)+'&details='+encodeURIComponent('代表の荻原が直接お話しします。\nZoomの参加URLは、予約完了のメールに記載されています。'); }
+  function icsUrl(s,e,code){ const f=x=>new Date(x).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''); const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ethical Sky Japan//LP Booking//JA','BEGIN:VEVENT','UID:'+(code||Date.now())+'@ethicalskyjapan.com','DTSTAMP:'+f(new Date()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:【エシカル】無料相談（オンライン）','DESCRIPTION:代表の荻原が直接お話しします。Zoomの参加URLは予約完了のメールに記載されています。','END:VEVENT','END:VCALENDAR'].join('\r\n'); return URL.createObjectURL(new Blob([t],{type:'text/calendar'})); }
+  function paintDone(){
+    const box=document.getElementById('doneBox'), x=st.done||{}, nm=esc(x.name||'');
+    const ck='<div class="check2"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M5 12.5l4.2 4L19 7"/></svg></div>';
+    if(x.kind==='dup'){
+      box.innerHTML='<div class="check2"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M5 12.5l4.2 4L19 7"/></svg></div><h3>すでにご予約があります</h3><p class="s">'+(nm?nm+' 様、':'')+'いつもありがとうございます。</p>'+
+        '<div class="bk-info"><b>ご予約：'+esc(x.s?dl(J(x.s))+' '+hm(x.s)+'〜':'')+'</b><p>日程の変更は、お送りした「予約完了」のメールから行えます。ご不明な点は、担当者からのご連絡をお待ちください。</p></div>';
+      return;
+    }
+    if(x.kind==='request'){
+      box.innerHTML=ck+'<h3>お申し込みを受け付けました</h3><p class="s">'+(nm?nm+' 様、':'')+'ありがとうございます。</p>'+
+        '<div class="bk-info"><b>ご希望：'+esc(slotLabel(x.slot))+'</b><p>ただいま予約の確定まで進めませんでした。担当者から日程確認のご連絡をいたします（お電話またはメール）。</p></div>'+
+        (TEST?'<p class="mail">（試験モード：申込みの記録は送っていません）</p>':'');
+      return;
+    }
+    const t=J(x.slot.s);
+    const unk=x.status==='unknown';
+    box.innerHTML=ck+'<h3>'+(unk?'ご予約を受け付けました':'ご予約が確定しました')+'</h3><p class="s">'+(nm?nm+' 様、':'')+'ありがとうございます。</p>'+
+      '<div class="ticket"><small>FREE CONSULTATION</small><div class="dt">'+t.m+'.'+t.d+'<span>（'+W[t.w]+'）</span> '+hm(x.slot.s)+'–'+hm(x.slot.e)+'</div>'+
+      '<ul><li><b>場所</b>オンライン（Zoom）</li><li><b>担当</b>代表取締役 荻原 空</li><li><b>持ち物</b>スマホかPCだけでOK</li></ul>'+(x.code?'<span class="no">予約番号 '+esc(x.code)+'</span>':'')+'</div>'+
+      '<div class="bk-info"><p>📩 <b>Zoomの参加URL</b>は、このあと届く「予約完了」のメールに記載されています。</p><p>📞 当日に合わせたご提案のため、<b>2日前〜開始前</b>に担当者から2〜3分ほど確認のお電話をします。</p></div>'+
+      (x.line?'<div class="lineup"><div class="h">LINEでお知らせを受け取る<em>おすすめ</em></div><ul><li><i></i>予約内容を確認</li><li><i></i>前日の夕方に通知</li><li><i></i>当日の開始前に通知</li><li><i></i>変更・質問もOK</li></ul></div><p class="bk-oa">下のボタンでLINEが開いたら、入っている「予約番号」をそのまま送信するだけでつながります</p>':'')+
+      (x.code?'<div class="cal2"><a href="'+esc(gcalUrl(x.slot.s,x.slot.e))+'" target="_blank" rel="noopener">Googleカレンダーに追加</a><a href="'+icsUrl(x.slot.s,x.slot.e,x.code)+'" download="ethical-consultation.ics">iPhoneのカレンダーに追加</a></div>':'')+
+      (unk?'<p class="mail">※ただいま予約の確定を確認しています。「予約完了」のメールが届かない場合は、担当者からご連絡します。</p>':'')+
+      (TEST||x.mode==='dry'?'<p class="mail">（試験モード：bookrunへの予約・申込みの記録は行っていません）</p>':'');
+  }
+
+  /* ---------- ページ内のボタン ---------- */
+  document.addEventListener('click',e=>{
+    const o=e.target.closest('[data-open]'); if(!o) return;
+    e.preventDefault();
+    const k=o.dataset.open;
+    if(k==='book') openSheet('book','slot');
+    else if(k==='doc'){ closeSheet(); const d=document.getElementById('docBox'); if(d){ d.open=true; setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),60); } }
+  });
+  loadSlots();
+  setInterval(()=>{ if(document.visibilityState==='visible'&&!sheet.classList.contains('on')) loadSlots(); },3*60*1000); // 開きっぱなしでも空きを新しく
+})();
+
 </script>
 </body>
 </html>
