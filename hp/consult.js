@@ -1,17 +1,19 @@
-/* エシカル公式HP（ethicalskyjapan.com・STUDIO）の資料請求フォーム（/document）に
- * 「無料相談も希望する」→ 日時を選ぶ → その場で予約 → お礼ページ（/document/thanks）でLINEとつなぐ を足す（2026-12-14 HEROES伊藤）
+/* エシカル公式HP（ethicalskyjapan.com・STUDIO）の資料請求ページ（/document）を、広告LPと同じフォームにする（2026-12-14 HEROES伊藤）
  *
- *  ・入れ方：STUDIO サイト設定 → カスタムコード（body の一番下）に
+ *  ・入れ方：STUDIO サイト設定 → カスタムコード（body の一番下・営業メール対策より後）に
  *      <script src="https://hito-hue.github.io/ethical/hp/consult.js" defer></script>
- *    外すときは、その1行を消して公開すれば元どおり（フォーム・お礼ページ・資料の送付はSTUDIOのまま）。
- *  ・資料請求の送信は今までどおりSTUDIOが行う（予約が済んでから、STUDIOの送信ボタンを押し直す）。
- *  ・予約：新公式LINEのサーバー /eline/lpbook/*（site=hp）→ bookrun「運用代行-無料相談（HPから）」
+ *    外すときは、その1行を消して公開すれば元どおり（STUDIOのフォーム・特典の紹介・お礼ページがそのまま戻る）。
+ *  ・ページ：左の特典（7点セット）の紹介を隠し、STUDIOのフォームの代わりに広告LPと同じ入力欄を出す
+ *    （会社名 → お名前・電話 → メール → 任意欄 → 「無料相談も希望する」→ 日時 → 営業目的でない確認）。
+ *  ・送信：資料請求は今までどおりSTUDIOが送る（画面に出さないSTUDIOのフォームに同じ内容を入れて送信ボタンを押す）
+ *    → 資料のメール・社内への通知・STUDIOの受信一覧は今と同じ。
+ *  ・無料相談にチェック＋日時：先に予約（新公式LINEのサーバー /eline/lpbook/*・site=hp → bookrun「運用代行-無料相談（HPから）」）
  *    ＝そらさんのカレンダー・Zoom・確認メール・社内通知・ダッシュボード取り込みは今のHPの予約と同じ。
  *  ・お礼ページ：予約内容の表＋「LINEで予約内容を受け取る」（押すとLINEが開いて自動でつながる・前日と当日にリマインド）
- *  ・ボタンから来たとき（/document?consult=1）は、最初から「無料相談も希望する」にチェックが入った状態で開く。
- *  ・HPじゅうの「1時間無料コンサルを申し込む」（STUDIO上のリンク先は bookrun のまま）を、押したら /document?consult=1 へ行くように切り替える。
- *    資料請求のお礼ページの「カレンダーを開いて日程を選ぶ」は bookrun のまま（もう資料請求を送った人なので、入力し直させない）。
- *  ・試験：URLに ?esjtest=1 を付けると、予約は試験扱い（bookrunへ送らない）＋STUDIOの送信もしない。?esjtest=0 で解除。
+ *  ・HPじゅうの「1時間無料コンサルを申し込む」（STUDIO上のリンク先は bookrun のまま）は、押すと /document?consult=1
+ *    （無料相談にチェックが入った状態）へ。お礼ページの「カレンダーを開いて日程を選ぶ」は bookrun のまま。
+ *  ・任意欄（SNSのURL・つながりやすい時間帯・ご相談内容）：予約した人は bookrun の相談内容に入る。資料だけの人は社内通知（Discord）へ。
+ *  ・試験：URLに ?esjtest=1（予約は試験扱い・STUDIOへも送らない）。?esjtest=0 で解除。
  */
 (function () {
   if (window.__esjHpConsult) return; window.__esjHpConsult = true;
@@ -37,63 +39,85 @@
   var path = function () { return location.pathname.replace(/\/+$/, '') || '/'; };
   function gaEvent(name) { try { if (window.gtag) window.gtag('event', name, { event_category: 'consult' }); } catch (_) {} }
 
-  /* ---------- 見た目（HPに合わせる：白×空色 #0ea2e3・角丸・Noto Sans JP） ---------- */
+  /* ---------- 見た目：広告LPの予約欄と同じ（色だけHPの空色 #0ea2e3） ---------- */
   var css = [
-    '.esjc,.esjd{font-family:"Noto Sans JP",sans-serif;color:#333;line-height:1.6;letter-spacing:.02em;box-sizing:border-box;width:100%;text-align:left}',
-    '.esjc *,.esjd *{box-sizing:border-box}',
-    '.esjc{border:1.5px solid #cfe7f5;border-radius:16px;background:#fff;margin:4px 0 8px;overflow:hidden;transition:border-color .2s}',
-    '.esjc.on{border-color:#0ea2e3;box-shadow:0 6px 20px rgba(14,162,227,.10)}',
-    '.esjc.flash{animation:esjFlash 1.1s}@keyframes esjFlash{0%,100%{box-shadow:0 0 0 0 rgba(14,162,227,0)}30%{box-shadow:0 0 0 5px rgba(14,162,227,.35)}}',
-    '.esjc-hd{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;background:#f4f9fd;-webkit-tap-highlight-color:transparent;width:100%;border:0;margin:0;text-align:left;font:inherit;color:inherit}',
-    '.esjc .ck{flex:0 0 22px;width:22px;height:22px;border:2px solid #0ea2e3;border-radius:5px;background:#fff;position:relative;transition:background .15s}',
-    '.esjc [aria-checked="true"] > .ck{background:#0ea2e3}',
-    '.esjc [aria-checked="true"] > .ck::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}',
-    '.esjc .consent .ck{flex-basis:20px;width:20px;height:20px;margin-top:2px}',
-    '.esjc .consent[aria-checked="true"] > .ck::after{left:5px;top:1px;width:6px;height:10px}',
-    '.esjc.on .esjc-hd{background:#eaf6fd}',
-    '.esjc-hd .tx{flex:1;min-width:0}',
-    '.esjc-hd b{display:block;font-size:16px;font-weight:700;color:#0ea2e3}',
-    '.esjc-hd small{display:block;font-size:12.5px;color:#555;margin-top:2px}',
-    '.esjc-hd img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 44px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}',
-    '.esjc-bd{padding:4px 16px 16px}',
-    '.esjc-bd[hidden]{display:none!important}',
-    '.esjc .mon{display:flex;align-items:center;justify-content:space-between;margin:12px 0 8px}',
-    '.esjc .mon b{font-size:15px;font-weight:700}',
-    '.esjc .mon .nav{display:flex;gap:6px}',
-    '.esjc .mon .nav button{width:34px;height:34px;border-radius:50%;border:1px solid #cfe7f5;background:#fff;cursor:pointer;position:relative;padding:0}',
-    '.esjc .mon .nav button::after{content:"";position:absolute;top:50%;left:50%;width:8px;height:8px;border-top:2px solid #0ea2e3;border-right:2px solid #0ea2e3;transform:translate(-65%,-50%) rotate(45deg)}',
-    '.esjc .mon .nav .prev::after{transform:translate(-35%,-50%) rotate(-135deg)}',
-    '.esjc .days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}',
-    '.esjc .days::-webkit-scrollbar{display:none}',
-    '.esjc .day{flex:0 0 52px;scroll-snap-align:start;border:1px solid #d9e6ee;border-radius:12px;background:#fff;padding:6px 0 5px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-family:inherit;color:#333}',
-    '.esjc .day small{font-size:11px;color:#777}.esjc .day b{font-size:17px;font-weight:700;line-height:1.2}.esjc .day span{font-size:11px;color:#0ea2e3;font-weight:700}',
-    '.esjc .day.sat small{color:#2b7bd6}.esjc .day.sun small{color:#e05a5a}',
-    '.esjc .day.off{background:#f6f7f8;color:#bbb;cursor:default}.esjc .day.off span{color:#bbb}',
-    '.esjc .day.sel{background:#0ea2e3;border-color:#0ea2e3;color:#fff}.esjc .day.sel small,.esjc .day.sel span{color:#fff}',
-    '.esjc .tlabel{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 8px;font-size:14px;font-weight:700}',
-    '.esjc .tlabel small{font-size:12px;color:#777;font-weight:400;white-space:nowrap;margin-left:8px}',
-    '.esjc .times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}',
-    '@media(min-width:600px){.esjc .times{grid-template-columns:repeat(4,1fr)}}',
-    '.esjc .tm{height:44px;border:1px solid #cfe7f5;border-radius:10px;background:#fff;font-size:15px;font-weight:700;color:#0ea2e3;cursor:pointer;font-family:inherit}',
-    '.esjc .tm.sel{background:#0ea2e3;border-color:#0ea2e3;color:#fff}',
-    '.esjc .tempty,.esjc .load{font-size:13.5px;color:#777;padding:14px 0;text-align:center}',
-    '.esjc .err{background:#fff6f6;border:1px solid #f3caca;border-radius:12px;padding:12px;margin-top:12px;font-size:13.5px}',
-    '.esjc .err b{display:block;color:#c62828;margin-bottom:2px}.esjc .err p{margin:0}',
-    '.esjc .err button{margin-top:8px;border:1px solid #0ea2e3;background:#fff;color:#0ea2e3;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-family:inherit}',
-    '.esjc .picked{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#eaf6fd;font-size:14px;font-weight:700;color:#0b7fb3}',
-    '.esjc .picked[hidden]{display:none}',
-    '.esjc .bnote{font-size:12.5px;color:#666;margin:10px 0 0}.esjc .bnote a{color:#0ea2e3;text-decoration:underline}',
-    '.esjc .consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px;border:1px solid #d9e6ee;border-radius:12px;cursor:pointer;width:100%;background:#fff;text-align:left;font:inherit;color:inherit}',
-    '.esjc .consent.bad{border-color:#e53935;background:#fff6f6}',
-    '.esjc .consent span{font-size:14px;font-weight:700}',
-    '.esjc .consent em{font-style:normal;display:inline-block;background:#0ea2e3;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}',
-    '.esjc .consent small{display:block;font-weight:400;font-size:12px;color:#666;margin-top:3px}',
-    '.esjc .tel-err{color:#e53935;font-size:13px;font-weight:700;margin:6px 0 0}',
-    'button[data-esj-label]>*{display:none!important}',
-    'button[data-esj-label]::after{content:attr(data-esj-label);color:#fff;font-weight:700;font-size:16px;letter-spacing:.04em;font-family:"Noto Sans JP",sans-serif}',
-    'button[data-esj-busy]{pointer-events:none;opacity:.75}',
-    '.esj-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:rgba(30,40,50,.92);color:#fff;font-size:14px;line-height:1.5;padding:12px 18px;border-radius:12px;z-index:2147483000;opacity:0;transition:.25s;max-width:90vw;font-family:"Noto Sans JP",sans-serif;pointer-events:none}',
-    '.esj-toast.on{opacity:1;transform:translate(-50%,0)}',
+    '.esjf{--key:#0ea2e3;--ink:#0f2233;--dim:#6b7a88;--bd:#dfe4e8;--bg2:#f7f8f9;--red:#d4373f;font-family:"Outfit","Noto Sans JP",sans-serif;color:var(--ink);line-height:1.7;letter-spacing:.03em;width:100%;text-align:left;-webkit-font-smoothing:antialiased}',
+    '.esjf *{box-sizing:border-box}',
+    '.esjf .hd{display:flex;align-items:center;gap:12px;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--bd)}',
+    '.esjf .hd img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}',
+    '.esjf .hd b{display:block;font-size:15px;font-weight:700;letter-spacing:.04em}',
+    '.esjf .hd span{display:block;font-size:12px;color:var(--dim);margin-top:1px}',
+    '.esjf .fm{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}',
+    '.esjf .fm>*{min-width:0}',
+    '.esjf .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
+    '.esjf .fl label{display:block;font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:5px;letter-spacing:.02em}',
+    '.esjf em{font-style:normal;margin-left:6px;font-size:10px;font-weight:700;color:#fff;background:var(--key);padding:2px 6px;border-radius:3px;vertical-align:1px}',
+    '.esjf em.opt{color:var(--dim);background:#eef0f2}',
+    '.esjf .fl input,.esjf .fl textarea,.esjf .fl select{display:block;width:100%;height:44px;padding:0 11px;border:1px solid var(--bd);border-radius:4px;font-family:"Noto Sans JP",sans-serif;font-size:16px;background:#f9f9f9;color:var(--ink);-webkit-appearance:none;appearance:none;margin:0}',
+    '.esjf .fl textarea{height:auto;min-height:72px;padding:9px 11px;line-height:1.6;resize:vertical}',
+    '.esjf .fl select{background:#f9f9f9 url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'10\' height=\'6\'%3E%3Cpath d=\'M1 1l4 4 4-4\' fill=\'none\' stroke=\'%230f2233\' stroke-width=\'1.4\'/%3E%3C/svg%3E") no-repeat right 12px center}',
+    '.esjf .fl input:focus,.esjf .fl textarea:focus,.esjf .fl select:focus{outline:none;border-color:var(--key);background:#fff}',
+    '.esjf .fl input::placeholder,.esjf .fl textarea::placeholder{color:#b6bfc7}',
+    '.esjf .er{display:none;font-size:11.5px;color:var(--red);margin:4px 0 0}',
+    '.esjf .bad .er{display:block}.esjf .fl.bad input{border-color:var(--red);background:#fff}',
+    '.esjf .more{justify-self:start;border:none;background:none;color:var(--key);font:600 12.5px "Noto Sans JP",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}',
+    '.esjf .more[hidden],.esjf .morefl[hidden],.esjf [hidden]{display:none!important}',
+    '.esjf .morefl{display:grid;gap:12px}',
+    '.esjf .consult{border:1px solid var(--bd);border-radius:6px;background:#fff;transition:border-color .2s,background-color .2s,box-shadow .3s}',
+    '.esjf .consult.on{border-color:var(--key);background:#f6fafd}',
+    '.esjf .consult.flash{box-shadow:0 0 0 3px rgba(14,162,227,.35)}',
+    '.esjf .consult-hd{display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer;margin:0;-webkit-tap-highlight-color:transparent}',
+    '.esjf .consult-hd input,.esjf .chk input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--key)}',
+    '.esjf .consult-hd span{flex:1;min-width:0}',
+    '.esjf .consult-hd b{display:block;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:.03em}',
+    '.esjf .consult-hd small{display:block;font-size:11.5px;color:var(--dim);margin-top:1px;line-height:1.45}',
+    '.esjf .consult-hd img{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover}',
+    '.esjf .consult-bd{padding:10px 12px 12px;border-top:1px solid #d6e6f2}',
+    '.esjf .mon{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}',
+    '.esjf .mon b{font-size:14px;font-weight:700;letter-spacing:.04em}',
+    '.esjf .mon .nav{display:flex;gap:6px}',
+    '.esjf .mon .nav button{width:32px;height:30px;border:1px solid var(--bd);border-radius:4px;background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}',
+    '.esjf .mon .nav button::after{content:"";width:6px;height:6px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(-45deg);margin-left:-2px}',
+    '.esjf .mon .nav button.prev::after{transform:rotate(135deg);margin-left:2px}',
+    '.esjf .days{display:flex;gap:5px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}',
+    '.esjf .days::-webkit-scrollbar{display:none}',
+    '.esjf .day{flex:0 0 calc((100% - 30px)/7);min-width:42px;scroll-snap-align:start;border:1px solid var(--bd);background:#fff;border-radius:4px;padding:6px 0 5px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);-webkit-tap-highlight-color:transparent}',
+    '.esjf .day small{display:block;font-size:10.5px;font-weight:600;color:var(--dim)}',
+    '.esjf .day b{display:block;font-size:16px;font-weight:600;line-height:1.3}',
+    '.esjf .day span{display:block;font-size:11px;line-height:1.2;color:var(--key);font-weight:700}',
+    '.esjf .day.sat small{color:#2b6cc4}.esjf .day.sun small{color:#d4373f}',
+    '.esjf .day.off{cursor:default;background:var(--bg2);color:#aab3ba}.esjf .day.off small,.esjf .day.off span{color:#b5bdc3;font-weight:500}',
+    '.esjf .day.sel{background:var(--key);border-color:var(--key);color:#fff}.esjf .day.sel small,.esjf .day.sel span{color:#fff}',
+    '.esjf .tlabel{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 8px;font-size:13px;font-weight:700}',
+    '.esjf .tlabel small{font-size:11.5px;color:var(--dim);font-weight:400}',
+    '.esjf .times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}',
+    '.esjf .tm{border:1px solid var(--bd);background:#fff;border-radius:4px;height:42px;padding:0;text-align:center;cursor:pointer;font:600 15px "Outfit","Noto Sans JP",sans-serif;color:var(--ink);letter-spacing:.02em;-webkit-tap-highlight-color:transparent}',
+    '.esjf .tm.sel{background:var(--key);border-color:var(--key);color:#fff}',
+    '.esjf .tempty{grid-column:1/-1;font-size:13px;color:var(--dim);background:var(--bg2);border-radius:4px;padding:14px;text-align:center}',
+    '.esjf .bnote{margin:8px 0 0;font-size:12px;color:var(--dim);line-height:1.7}.esjf .bnote a{color:var(--key);text-decoration:underline;text-underline-offset:3px}',
+    '.esjf .bk-load{padding:22px 0;color:var(--dim);font-size:13px}',
+    '.esjf .bk-err b{display:block;font-size:14px}.esjf .bk-err p{font-size:12.5px;color:var(--dim);line-height:1.7;margin:6px 0 0}',
+    '.esjf .bk-err button{display:inline-block;margin:10px 8px 0 0;padding:9px 14px;border-radius:4px;font:600 13px "Noto Sans JP",sans-serif;border:1px solid var(--bd);background:#fff;color:var(--ink);cursor:pointer}',
+    '.esjf .consent{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding-top:11px;border-top:1px solid #d6e6f2;cursor:pointer}',
+    '.esjf .consent input{flex:none;width:19px;height:19px;margin:1px 0 0;accent-color:var(--key)}',
+    '.esjf .consent span{font-size:13px;line-height:1.55}',
+    '.esjf .consent small{display:block;font-size:11.5px;color:var(--dim);margin-top:2px}',
+    '.esjf .consent.bad span{color:var(--red)}',
+    '.esjf .sales{font-size:11.5px;line-height:1.6;color:var(--red);margin:0}',
+    '.esjf .sales a{color:var(--key);text-decoration:underline;text-underline-offset:3px;font-weight:600}',
+    '.esjf .chk{display:flex;gap:9px;align-items:flex-start;cursor:pointer;margin:8px 0 0;font-size:13px;font-weight:600;line-height:1.55}',
+    '.esjf .chk input{margin-top:1px}.esjf .chk em{white-space:nowrap}',
+    '.esjf .salesbox.bad .chk{color:var(--red)}',
+    '.esjf .legal{font-size:11px;color:var(--dim);line-height:1.6;margin:0}.esjf .legal a{color:var(--dim);text-decoration:underline}',
+    '.esjf .cta-main{width:100%;height:52px;border:none;border-radius:44px;background:var(--key);color:#fff;font:600 15px "Noto Sans JP",sans-serif;letter-spacing:.06em;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 16px;margin:4px 0 0}',
+    '.esjf .cta-main:disabled{background:#c7d0d7;cursor:default}',
+    '.esjf .cta-main.wait{background:#9db3c3}',
+    '.esjf .note{font-size:11.5px;color:var(--dim);text-align:center;margin:-4px 0 0;line-height:1.5}',
+    '.esjf .note:empty{display:none}',
+    'form[data-esj-off]{position:absolute!important;left:-10000px!important;top:0!important;width:300px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}',
+    '[data-esj-hide]{display:none!important}',
+    '.esj-toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);opacity:0;z-index:2147483000;background:#0f2233;color:#fff;font:500 13px/1.5 "Noto Sans JP",sans-serif;padding:10px 14px;border-radius:4px;max-width:88vw;text-align:center;transition:opacity .2s;pointer-events:none}',
+    '.esj-toast.on{opacity:1}',
     '.esj-test{position:fixed;top:0;left:0;right:0;z-index:2147483000;background:#e65100;color:#fff;font-size:12px;text-align:center;padding:3px;font-family:sans-serif}',
     /* お礼ページ */
     '.esjd{max-width:600px;margin:24px auto 0;padding:24px 20px;border:1.5px solid #0ea2e3;border-radius:24px;background:#fff;box-shadow:0 6px 24px rgba(14,162,227,.10)}',
@@ -115,11 +139,43 @@
   function toast(t) { var el = document.getElementById('esjToast'); if (!el) { el = document.createElement('div'); el.id = 'esjToast'; el.className = 'esj-toast'; document.body.appendChild(el); } el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('on'); }, 4200); }
   function testBadge() { if (!TEST || document.querySelector('.esj-test')) return; var b = document.createElement('div'); b.className = 'esj-test'; b.textContent = '試験モード｜予約・資料請求は実際には送りません（解除は ?esjtest=0）'; document.body.appendChild(b); }
 
-  /* ================= 資料請求フォーム（/document） ================= */
-  var st = { days: [], day: -1, dayKey: 0, slot: null, consult: false, state: 'idle', mins: 60, busy: false, bypass: false, inputFails: 0 };
-  var card = null, form = null;
+  /* ================= 資料請求ページ（/document）：広告LPと同じフォーム ================= */
+  var st = { days: [], day: -1, dayKey: 0, slot: null, consult: false, state: 'idle', mins: 60, busy: false, inputFails: 0 };
+  var card = null, sform = null;   // card＝このフォーム（広告LPと同じ入力欄）／sform＝STUDIOのフォーム（画面に出さず、送信だけに使う）
   var CONSULT_FROM_URL = qs.get('consult') === '1' || location.hash === '#consult';
+  var $ = function (sel) { return card ? card.querySelector(sel) : null; };
+  var byId = function (id) { return card ? card.querySelector('#' + id) : null; };
 
+  function formHTML() {
+    return '<form class="fm" novalidate autocomplete="on" onsubmit="return false">' +
+      '<div class="fl" data-f="company"><label for="ef-company">会社名・屋号<em>必須</em></label><input id="ef-company" autocomplete="organization" placeholder="例）株式会社エシカル（個人の方は「個人」）"><p class="er">会社名か屋号を入れてください</p></div>' +
+      '<div class="row2">' +
+      '<div class="fl" data-f="name"><label for="ef-name">お名前<em>必須</em></label><input id="ef-name" autocomplete="name" placeholder="例）山田 太郎"><p class="er">お名前を入れてください</p></div>' +
+      '<div class="fl" data-f="tel"><label for="ef-tel">電話番号<em>必須</em></label><input id="ef-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="例）09012345678"><p class="er">番号を確認してください</p></div>' +
+      '</div>' +
+      '<div class="fl" data-f="email"><label for="ef-email">メールアドレス<em>必須</em></label><input id="ef-email" type="email" inputmode="email" autocomplete="email" placeholder="例）info@example.com"><p class="er">メールアドレスを確認してください</p></div>' +
+      '<button type="button" class="more" data-more>＋ SNSのURL・ご相談内容など（任意）</button>' +
+      '<div class="morefl" data-morefl hidden>' +
+      '<div class="fl"><label for="ef-link">TikTok・InstagramなどのURL<em class="opt">任意</em></label><input id="ef-link" type="url" inputmode="url" autocomplete="url" placeholder="https://"></div>' +
+      '<div class="fl"><label for="ef-calltime">お電話がつながりやすい時間帯<em class="opt">任意</em></label><select id="ef-calltime"><option value="">指定なし</option><option>平日 10〜12時</option><option>平日 12〜15時</option><option>平日 15〜18時</option><option>平日 18時以降</option></select></div>' +
+      '<div class="fl"><label for="ef-note">ご相談内容・当日聞きたいこと<em class="opt">任意</em></label><textarea id="ef-note" rows="2" maxlength="500"></textarea></div>' +
+      '</div>' +
+      '<div class="consult" data-consultbox>' +
+      '<label class="consult-hd"><input type="checkbox" data-consult><span><b>無料相談も希望する</b><small>代表の荻原とZoomで60分・無料</small></span><img src="' + CEO + '" alt="" width="36" height="36"></label>' +
+      '<div class="consult-bd" data-consultarea hidden>' +
+      '<div data-cal></div>' +
+      '<label class="consent" data-consentbox><input type="checkbox" data-consent><span>事前確認のお電話（2〜3分）に同意する<em>必須</em><small>2日前〜開始前に、担当者からお電話します。つながらない場合、当日は概要のご案内のみとなります。</small></span></label>' +
+      '</div></div>' +
+      '<div class="salesbox" data-salesbox><p class="sales">※本フォームはサービスのご相談専用です。営業・勧誘・各種ご提案はお断りしております。<br><a href="/proposal">営業・ご提案の方は「営業・ご提案窓口」へ</a></p>' +
+      '<label class="chk"><input type="checkbox" data-nosales><span>営業・勧誘目的ではないことを確認しました<em>必須</em></span></label><p class="er">チェックを入れてください</p></div>' +
+      '<div aria-hidden="true" style="position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden"><label>FAX番号<input type="text" data-fax tabindex="-1" autocomplete="off"></label></div>' +
+      '<p class="legal">送信により<a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとみなします。しつこい営業はいたしません。</p>' +
+      '<button type="button" class="cta-main" data-submit>無料で資料を受け取る</button>' +
+      '<p class="note" data-note></p>' +
+      '</form>';
+  }
+
+  /* ---------- 空き枠（bookrun「HPから」の空き） ---------- */
   function buildDays(slots) {
     var by = new Map();
     slots.forEach(function (s) { var k = J(s.s).key; if (!by.has(k)) by.set(k, []); by.get(k).push(s); });
@@ -144,7 +200,7 @@
       st.mins = j.mins || 60;
       st.days = buildDays(j.slots || []);
       var fi = st.days.findIndex(function (d) { return d.slots.length; });
-      if (fi < 0) { st.state = 'empty'; }
+      if (fi < 0) st.state = 'empty';
       else {
         st.state = 'ok';
         st.day = st.days.findIndex(function (d) { return d.t.key === st.dayKey && d.slots.length; });
@@ -156,8 +212,8 @@
     }).catch(function () { if (first) { st.state = 'error'; paint(); } });
   }
   function calHTML() {
-    if (st.state === 'loading' || st.state === 'idle') return '<div class="load">空き状況を読み込んでいます…</div>';
-    if (st.state === 'error' || st.state === 'empty') return '<div class="err"><b>' + (st.state === 'empty' ? 'いま予約できる日時がありません' : '空き状況を読み込めませんでした') + '</b><p>このまま送信いただければ、担当者から日程のご連絡をします。</p>' + (st.state === 'error' ? '<button type="button" data-reload>もう一度読み込む</button>' : '') + '</div>';
+    if (st.state === 'loading' || st.state === 'idle') return '<div class="bk-load">空き状況を読み込んでいます…</div>';
+    if (st.state === 'error' || st.state === 'empty') return '<div class="bk-err"><b>' + (st.state === 'empty' ? 'いま予約できる日時がありません' : '空き状況を読み込めませんでした') + '</b><p>このまま送信いただければ、担当者から日程のご連絡をします。</p>' + (st.state === 'error' ? '<button type="button" data-reload>もう一度読み込む</button>' : '') + '</div>';
     var cur = st.days[st.day] || st.days[0];
     return '<div class="mon"><b>' + cur.t.y + '年' + cur.t.m + '月</b><div class="nav"><button type="button" class="prev" aria-label="前の日付" data-nav="-1"></button><button type="button" class="next" aria-label="次の日付" data-nav="1"></button></div></div>' +
       '<div class="days">' + st.days.map(function (x, i) {
@@ -165,182 +221,221 @@
         var cls = ['day', x.t.w === 6 ? 'sat' : '', x.t.w === 0 ? 'sun' : '', n ? '' : 'off', i === st.day ? 'sel' : ''].join(' ');
         return '<button type="button" class="' + cls + '" data-day="' + i + '"' + (n ? '' : ' disabled') + ' aria-label="' + dlj(x.t) + (n ? ' 空きあり' : ' 空きなし') + '"><small>' + W[x.t.w] + '</small><b>' + x.t.d + '</b><span>' + (n ? '○' : '×') + '</span></button>';
       }).join('') + '</div>' +
-      '<div class="tlabel"><span data-tday>' + dl(cur.t) + 'の空き時間</span><small>1回 約' + st.mins + '分</small></div>' +
-      '<div class="times">' + timesHTML() + '</div>';
+      '<div class="tlabel"><span data-tday>' + dlj(cur.t) + 'の空き時間</span><small>1回 約' + st.mins + '分</small></div>' +
+      '<div class="times">' + timesHTML() + '</div>' +
+      '<p class="bnote">ご希望の日時がない場合は、<a href="' + ELINE + '/go/lpchat" target="_blank" rel="noopener">LINEでご相談ください</a></p>';
   }
   function timesHTML() {
     var x = st.days[st.day];
-    if (!x || !x.slots.length) return '<div class="tempty" style="grid-column:1/-1">この日は空きがありません</div>';
+    if (!x || !x.slots.length) return '<div class="tempty">この日は空きがありません</div>';
     return x.slots.map(function (s) { return '<button type="button" class="tm' + (st.slot && st.slot.s === s.s ? ' sel' : '') + '" data-s="' + s.s + '" aria-label="' + hm(s.s) + '〜' + hm(s.e) + '">' + hm(s.s) + '</button>'; }).join('');
   }
-  function centerDay() { var sc = card && card.querySelector('.days'), b = sc && sc.querySelector('.day.sel'); if (b) sc.scrollTo({ left: b.offsetLeft - sc.clientWidth / 2 + b.clientWidth / 2, behavior: 'smooth' }); }
-  function paint() {
-    if (!card) return;
-    card.querySelector('[data-cal]').innerHTML = calHTML();
-    if (st.consult) setTimeout(centerDay, 30);
-    syncPicked();
-  }
+  function centerDay() { var sc = $('.days'), b = sc && sc.querySelector('.day.sel'); if (b) sc.scrollTo({ left: b.offsetLeft - sc.clientWidth / 2 + b.clientWidth / 2, behavior: 'smooth' }); }
+  function paint() { if (!card) return; $('[data-cal]').innerHTML = calHTML(); if (st.consult) setTimeout(centerDay, 30); syncFoot(); }
   function repaintTimes() {
     card.querySelectorAll('.day').forEach(function (b) { b.classList.toggle('sel', +b.dataset.day === st.day); });
-    var t = card.querySelector('.times'); if (t) t.innerHTML = timesHTML();
-    var l = card.querySelector('[data-tday]'); if (l) l.textContent = dl(st.days[st.day].t) + 'の空き時間';
-    var m = card.querySelector('.mon b'); if (m) { var tt = st.days[st.day].t; m.textContent = tt.y + '年' + tt.m + '月'; }
-  }
-  function submitBtn() { return form && form.querySelector('button[type="submit"], button:not([type]), input[type="submit"]'); }
-  function syncPicked() {
-    if (!card) return;
-    var p = card.querySelector('[data-picked]');
-    p.hidden = !(st.consult && st.slot);
-    if (st.slot) p.textContent = '選択中：' + slotLabel(st.slot) + '（オンライン・Zoom）';
-    var b = submitBtn(); if (!b) return;
-    if (st.busy) { b.setAttribute('data-esj-label', '予約を確定しています…'); b.setAttribute('data-esj-busy', '1'); return; }
-    b.removeAttribute('data-esj-busy');
-    if (st.consult && st.state === 'ok') b.setAttribute('data-esj-label', st.slot ? '資料請求と無料相談を申し込む' : '無料相談の日時を選んでください');
-    else if (st.consult) b.setAttribute('data-esj-label', '資料請求と無料相談を申し込む');
-    else b.removeAttribute('data-esj-label');
-  }
-  function setConsult(on, scroll) {
-    st.consult = !!on;
-    card.querySelector('[data-consult]').setAttribute('aria-checked', st.consult ? 'true' : 'false');
-    card.classList.toggle('on', st.consult);
-    card.querySelector('.esjc-bd').hidden = !st.consult;
-    if (st.consult && (st.state === 'idle' || st.state === 'error')) loadSlots();
-    if (st.consult) { setTimeout(centerDay, 60); if (scroll) setTimeout(function () { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 90); }
-    syncPicked();
-  }
-  function cardHTML() {
-    return '<button type="button" class="esjc-hd" role="checkbox" aria-checked="false" data-consult><span class="ck" aria-hidden="true"></span><span class="tx"><b>無料相談も希望する</b><small>代表の荻原とZoomで60分・無料</small></span><img src="' + CEO + '" alt="" width="44" height="44" loading="lazy"></button>' +
-      '<div class="esjc-bd" hidden>' +
-      '<div data-cal></div>' +
-      '<p class="picked" data-picked hidden></p>' +
-      '<button type="button" class="consent" role="checkbox" aria-checked="false" data-consent><span class="ck" aria-hidden="true"></span><span>事前確認のお電話（2〜3分）に同意する<em>必須</em><small>2日前〜開始前に、担当者からお電話します。つながらない場合、当日は概要のご案内のみとなります。</small></span></button>' +
-      '<p class="bnote">ご希望の日時がない場合は、<a href="' + ELINE + '/go/lpchat" target="_blank" rel="noopener">LINEでご相談ください</a></p>' +
-      '</div>';
-  }
-  function bindCard() {
-    card.querySelector('[data-consult]').addEventListener('click', function () { setConsult(!st.consult, true); });
-    card.querySelector('[data-consent]').addEventListener('click', function (e) { var b = e.currentTarget; b.setAttribute('aria-checked', b.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); b.classList.remove('bad'); });
-    card.querySelector('[data-cal]').addEventListener('click', function (e) {
-      if (e.target.closest('[data-reload]')) { loadSlots(); return; }
-      var dayB = e.target.closest('.day'), tmB = e.target.closest('.tm'), nav = e.target.closest('[data-nav]');
-      if (dayB && !dayB.disabled) { st.day = +dayB.dataset.day; st.dayKey = st.days[st.day].t.key; st.slot = null; repaintTimes(); centerDay(); syncPicked(); }
-      if (tmB) { st.slot = st.days[st.day].slots.find(function (s) { return s.s === tmB.dataset.s; }) || null; repaintTimes(); syncPicked(); }
-      if (nav) { var sc = card.querySelector('.days'); sc.scrollBy({ left: (+nav.dataset.nav) * sc.clientWidth * 0.9, behavior: 'smooth' }); }
-    });
+    var t = $('.times'); if (t) t.innerHTML = timesHTML();
+    var l = $('[data-tday]'); if (l) l.textContent = dlj(st.days[st.day].t) + 'の空き時間';
+    var m = $('.mon b'); if (m) { var tt = st.days[st.day].t; m.textContent = tt.y + '年' + tt.m + '月'; }
   }
 
-  /* 入力の読み取り（STUDIOのフォームの欄：name="お名前"・"会社名・屋号"・"メールアドレス"・"電話番号"） */
-  function fval(n) { var el = form && form.querySelector('[name="' + n + '"]'); return el ? String(el.value || '').trim() : ''; }
+  /* ---------- 送信ボタンの文言（広告LPと同じ） ---------- */
+  var booking = function () { return st.consult && st.state === 'ok'; };
+  function syncFoot() {
+    if (!card) return;
+    var b = $('[data-submit]'), n = $('[data-note]'), note = '';
+    b.className = 'cta-main'; b.disabled = false;
+    if (st.busy) { b.disabled = true; b.textContent = booking() ? '予約を確定しています…' : '送信しています…'; note = '数秒お待ちください'; }
+    else if (st.consult && (st.state === 'loading' || st.state === 'idle')) { b.disabled = true; b.textContent = '空き状況を読み込んでいます…'; }
+    else if (booking()) {
+      if (!st.slot) { b.classList.add('wait'); b.textContent = '相談の日時を選んでください'; note = '資料もメールでお送りします'; }
+      else { b.textContent = dl(J(st.slot.s)) + ' ' + hm(st.slot.s) + '〜で申し込む'; note = slotLabel(st.slot) + '・Zoom／資料もメールでお送りします'; }
+    } else { b.textContent = '無料で資料を受け取る'; note = st.consult ? '無料相談の日程は、担当者からご連絡します' : 'しつこい営業はいたしません'; }
+    n.textContent = note;
+  }
+  function scrollToEl(el) { var top = el.getBoundingClientRect().top + scrollY - 100; scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+  function setConsult(on, scroll) {
+    if (!card) return;
+    st.consult = !!on;
+    $('[data-consult]').checked = st.consult;
+    $('[data-consultbox]').classList.toggle('on', st.consult);
+    $('[data-consultarea]').hidden = !st.consult;
+    if (st.consult && (st.state === 'idle' || st.state === 'error')) loadSlots();
+    if (st.consult) { setTimeout(centerDay, 60); if (scroll) setTimeout(function () { scrollToEl($('[data-consultbox]')); }, 90); }
+    syncFoot();
+  }
+
+  /* ---------- 入力 ---------- */
+  var F = { company: 'ef-company', name: 'ef-name', email: 'ef-email', tel: 'ef-tel' };
   var normTel = function (s) {
     var x = String(s || '').replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[^\d+]/g, ''); x = x.replace(/(?!^)\+/g, '');
     if (x.indexOf('+81') === 0) x = '0' + x.slice(3).replace(/^0/, ''); else if (/^81\d{9,10}$/.test(x)) x = '0' + x.slice(2); x = x.replace(/\D/g, '');
-    if (/^0[5789]0\d{8}$/.test(x)) return x.slice(0, 3) + '-' + x.slice(3, 7) + '-' + x.slice(7); if (/^0\d{9}$/.test(x)) return x.slice(0, 2) + '-' + x.slice(2, 6) + '-' + x.slice(6); return x;
+    if (/^0[5789]0\d{8}$/.test(x)) return x.slice(0, 3) + '-' + x.slice(3, 7) + '-' + x.slice(7); if (/^0\d{9}$/.test(x)) return x.slice(0, 2) + '-' + x.slice(2, 6) + '-' + x.slice(6); return x || String(s || '').trim();
   };
-  function fields() { return { name: fval('お名前'), company: fval('会社名・屋号'), email: fval('メールアドレス'), tel: normTel(fval('電話番号')) }; }
-  function telError(show) {
-    var el = form.querySelector('[name="電話番号"]'); if (!el) return;
-    var lab = el.closest('label') || el.parentElement, old = form.querySelector('.esjc-telerr');
-    if (old) old.remove();
-    if (show) { var p = document.createElement('p'); p.className = 'esjc-telerr tel-err'; p.style.cssText = 'color:#e53935;font-size:13px;font-weight:700;margin:6px 0 0'; p.textContent = '※電話番号を確認してください（無料相談の事前確認のお電話に使います）'; lab.insertAdjacentElement('afterend', p); }
+  var okFn = { company: function (v) { return v.trim().length > 0; }, name: function (v) { return v.trim().length > 0; }, email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }, tel: function (v) { return /^0\d{9,10}$/.test(normTel(v).replace(/\D/g, '')); } };
+  function formOk(mark) {
+    var all = true;
+    Object.keys(F).forEach(function (k) { var el = byId(F[k]), fl = el.closest('.fl'), ok = okFn[k](el.value); if (mark) fl.classList.toggle('bad', !ok); if (!ok) all = false; });
+    return all;
   }
-  function studioFormLooksOk(d) {
-    if (!d.name || !d.company || !d.email || !fval('電話番号')) return false;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return false;
-    var req = form.querySelectorAll('input[type="checkbox"][required]');
-    for (var i = 0; i < req.length; i++) if (!req[i].checked) return false;
-    return true;
+  var val = function (id) { var el = byId(id); return el ? String(el.value || '').trim() : ''; };
+  function fields() { return { company: val('ef-company'), name: val('ef-name'), email: val('ef-email'), tel: normTel(val('ef-tel')), link: val('ef-link'), note: val('ef-note'), calltime: val('ef-calltime') }; }
+  // HPの「営業メール対策」と同じ見分け方（日程調整・配信停止のリンク、フォーム営業の文言）
+  var NG = [
+    /timerex\.net|service-link\.app|un-sub\.net|eigyouya\.jp|x\.gd\/|bit\.ly\/|jicoo\.com|calendly\.com|eeasy\.jp|spirinc|aporaku/i,
+    /配信停止|送信停止|配信を停止|今後の(ご案内|ご連絡|ご送付)[^。\n]{0,8}(不要|ご不要)|以後(お送り|送信|ご連絡|配信)[^。\n]{0,4}(いたしません|しません|致しません)|ご案内不要|不要な場合は/,
+    /フォーム営業|営業リスト|フォームより(ご連絡|失礼)|フォームから(ご連絡|失礼)|お問い合わせフォームより|問合せフォームより/
+  ];
+  function isSales(d) { var t = [d.company, d.name, d.email, d.tel, d.link, d.note].join('\n'); return NG.some(function (re) { return re.test(t); }); }
+  var isBot = function () { return !!(card.querySelector('[data-fax]').value) || Date.now() - T_OPEN < 3000; };
+
+  function bindForm() {
+    Object.keys(F).forEach(function (k) {
+      var el = byId(F[k]);
+      el.addEventListener('input', function () { el.closest('.fl').classList.remove('bad'); });
+      el.addEventListener('blur', function () { if (k === 'tel' && el.value) el.value = normTel(el.value); });
+    });
+    $('[data-more]').addEventListener('click', function (e) { e.currentTarget.hidden = true; var m = $('[data-morefl]'); m.hidden = false; m.querySelector('input').focus(); });
+    $('[data-consult]').addEventListener('change', function (e) { setConsult(e.target.checked, true); });
+    $('[data-consent]').addEventListener('change', function () { $('[data-consentbox]').classList.remove('bad'); });
+    $('[data-nosales]').addEventListener('change', function () { $('[data-salesbox]').classList.remove('bad'); });
+    $('[data-cal]').addEventListener('click', function (e) {
+      if (e.target.closest('[data-reload]')) { loadSlots(); return; }
+      var dayB = e.target.closest('.day'), tmB = e.target.closest('.tm'), nav = e.target.closest('[data-nav]');
+      if (dayB && !dayB.disabled) { st.day = +dayB.dataset.day; st.dayKey = st.days[st.day].t.key; st.slot = null; repaintTimes(); centerDay(); syncFoot(); }
+      if (tmB) { st.slot = st.days[st.day].slots.find(function (s) { return s.s === tmB.dataset.s; }) || null; repaintTimes(); syncFoot(); }
+      if (nav) { var sc = $('.days'); sc.scrollBy({ left: (+nav.dataset.nav) * sc.clientWidth * 0.9, behavior: 'smooth' }); }
+    });
+    $('[data-submit]').addEventListener('click', onSubmit);
   }
 
+  /* ---------- 送信 ---------- */
   function save(o) { o.at = Date.now(); o.test = TEST; ss.set(KEY, JSON.stringify(o)); }
-  function postRequest(d, slot, reason) {
-    try { fetch(ELINE + '/lpbook/request', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ site: 'hp', company: d.company, name: d.name, email: d.email, tel: d.tel, slot: slot ? keyOf(slot) : '', reason: reason || '', test: TEST }) }).catch(function () {}); } catch (_) {}
+  function postServer(d, extra) {
+    try { fetch(ELINE + '/lpbook/request', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ site: 'hp', company: d.company, name: d.name, email: d.email, tel: d.tel, link: d.link, note: d.note, calltime: d.calltime, test: TEST }, extra)) }).catch(function () {}); } catch (_) {}
   }
-  /* 予約が済んだら（または予約できなかったら）、STUDIOの送信ボタンを押し直す＝資料請求は今までどおりSTUDIOが送る→お礼ページへ */
-  function continueToStudio() {
-    st.busy = false; st.bypass = true; syncPicked();
-    if (TEST) { setTimeout(function () { location.href = '/document/thanks'; }, 300); return; }
-    var b = submitBtn();
-    if (b) b.click();
-    st.bypass = false;
-    // STUDIO側の送信が失敗してページが変わらないとき：予約の結果だけはこの場で見せる
-    setTimeout(function () { if (path() === '/document' && ss.get(KEY)) { var host = document.createElement('div'); card.replaceWith(host); card = null; renderDone(host, true); } }, 12000);
-  }
-
-  function onSubmitClick(e) {
-    if (path() !== '/document' || !form || !card) return;
-    var t = e.target; if (!t || !t.closest) return;
-    var b = t.closest('button, input[type="submit"]');
-    if (!b || !form.contains(b) || card.contains(b)) return;
-    if ((b.getAttribute('type') || 'submit').toLowerCase() !== 'submit') return;
-    if (st.bypass) return;                       // 予約のあと押し直した分は、そのままSTUDIOへ
-    if (st.busy) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-    if (!st.consult) { ss.del(KEY); return; }    // 無料相談なし＝今までどおり
+  function onSubmit() {
+    if (st.busy) return;
+    var telEl = byId('ef-tel'); if (telEl.value) telEl.value = normTel(telEl.value);
+    var ok = formOk(true), ns = $('[data-nosales]').checked;
+    $('[data-salesbox]').classList.toggle('bad', !ns);
+    if (!ok || !ns) { var bad = card.querySelector('.fl.bad input') || $('[data-salesbox].bad input'); if (bad) { scrollToEl(bad.closest('.fl, [data-salesbox]')); bad.focus({ preventScroll: true }); } return; }
     var d = fields();
-    if (!studioFormLooksOk(d)) return;           // 入力漏れはSTUDIO側（入力漏れの一括表示）に任せる
-    e.preventDefault(); e.stopImmediatePropagation();
-    if (!/^0\d{9,10}$/.test(d.tel.replace(/\D/g, ''))) { telError(true); var te = form.querySelector('[name="電話番号"]'); te && te.focus(); return; }
-    telError(false);
-    if (st.state === 'loading') { toast('空き状況を読み込んでいます。少しお待ちください'); return; }
-    if (st.state !== 'ok') { // 空きが読めない・空きなし＝日程は担当者から
-      save({ kind: 'request', slot: null, name: d.name });
-      postRequest(d, null, st.state === 'empty' ? 'noslot' : 'noload');
-      return continueToStudio();
+    if (isSales(d)) {
+      if (window.confirm('営業・勧誘・各種ご提案は、このフォームではお断りしております。\n\n営業・ご提案の方は、専用の「営業・ご提案窓口」からお送りください。\n窓口のページを開きますか？\n\n（TikTok運用などのご相談の方は「キャンセル」を押し、URLや配信停止のご案内を含めずにお送りください）')) location.href = '/proposal';
+      return;
     }
-    if (!st.slot) { toast('無料相談の日時を選んでください'); card.scrollIntoView({ behavior: 'smooth', block: 'start' }); card.classList.add('flash'); setTimeout(function () { card.classList.remove('flash'); }, 1200); return; }
-    var cs = card.querySelector('[data-consent]');
-    if (cs.getAttribute('aria-checked') !== 'true') { cs.classList.add('bad'); cs.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('事前確認のお電話への同意にチェックを入れてください'); return; }
+    if (st.consult && (st.state === 'loading' || st.state === 'idle')) return;
+    if (!booking()) {
+      if (st.consult) { save({ kind: 'request', slot: null, name: d.name }); postServer(d, { slot: '', reason: st.state === 'empty' ? 'noslot' : 'noload' }); }
+      else { ss.del(KEY); if (d.link || d.note || d.calltime) postServer(d, { kind: 'note' }); }
+      return toStudio(d);
+    }
+    if (!st.slot) { toast('無料相談の日時を選んでください'); var cb = $('[data-consultbox]'); scrollToEl(cb); cb.classList.add('flash'); setTimeout(function () { cb.classList.remove('flash'); }, 1200); return; }
+    if (!$('[data-consent]').checked) { var c = $('[data-consentbox]'); c.classList.add('bad'); scrollToEl(c); toast('事前確認のお電話への同意にチェックを入れてください'); return; }
+    if (isBot()) { save({ kind: 'request', slot: st.slot, name: d.name }); return toStudio(d); } // いたずら・ボット：予約はしない
     book(d);
   }
   function book(d) {
     var slot = st.slot;
-    st.busy = true; syncPicked();
+    st.busy = true; syncFoot();
+    var note = [d.calltime ? '【つながりやすい時間帯】' + d.calltime : '', d.note].filter(Boolean).join('\n');
     var ac = ('AbortController' in window) ? new AbortController() : null;
     var tm = setTimeout(function () { try { ac && ac.abort(); } catch (_) {} }, 45000);
-    fetch(ELINE + '/lpbook/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ac ? ac.signal : undefined, body: JSON.stringify({ site: 'hp', slot: keyOf(slot), company: d.company, name: d.name, email: d.email, tel: d.tel, link: '', note: '', consent: true, hp: '', elapsed: Date.now() - T_OPEN, src: '', test: TEST }) })
+    fetch(ELINE + '/lpbook/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ac ? ac.signal : undefined, body: JSON.stringify({ site: 'hp', slot: keyOf(slot), company: d.company, name: d.name, email: d.email, tel: d.tel, link: d.link, note: note, consent: true, hp: card.querySelector('[data-fax]').value, elapsed: Date.now() - T_OPEN, src: '', test: TEST }) })
       .then(function (r) { return r.json().catch(function () { return null; }); }, function () { return null; })
       .then(function (res) {
         clearTimeout(tm);
-        if (res && res.ok && res.quiet) { save({ kind: 'request', slot: slot, name: d.name }); return continueToStudio(); }
+        if (res && res.ok && res.quiet) { save({ kind: 'request', slot: slot, name: d.name }); return toStudio(d); }
         if (res && res.ok) {
           save({ kind: 'booked', slot: { s: res.s, e: res.e }, name: d.name, code: res.code, line: res.line, auto: !!res.auto, status: res.status, mode: res.mode });
           gaEvent('consult_booked');
-          return continueToStudio();
+          return toStudio(d);
         }
-        if (res && res.reason === 'taken') { st.busy = false; st.slot = null; toast('その時間は、先ほど埋まってしまいました。別の時間をお選びください。'); loadSlots(); syncPicked(); card.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-        if (res && res.reason === 'dup') { save({ kind: 'dup', s: res.s, name: d.name }); return continueToStudio(); }
+        if (res && res.reason === 'taken') { st.busy = false; st.slot = null; toast('その時間は、先ほど埋まってしまいました。別の時間をお選びください。'); loadSlots(); syncFoot(); scrollToEl($('[data-consultbox]')); return; }
+        if (res && res.reason === 'dup') { save({ kind: 'dup', s: res.s, name: d.name }); return toStudio(d); }
         if (res && res.reason === 'input' && st.inputFails < 1) {
-          st.busy = false; st.inputFails++; syncPicked();
-          if (res.field === 'tel') telError(true);
+          st.busy = false; st.inputFails++; syncFoot();
+          var el = byId(F[res.field] || ''); if (el) { el.closest('.fl').classList.add('bad'); el.focus(); } else if (res.field === 'consent') $('[data-consentbox]').classList.add('bad');
           toast('入力内容をご確認ください。'); return;
         }
         // 予約まで進めなかった（混雑・通信エラーなど）：資料請求は送り、担当者から日程を確認する
         save({ kind: 'request', slot: slot, name: d.name });
-        postRequest(d, slot, res ? (res.reason || 'ng') : 'network');
-        continueToStudio();
+        postServer(d, { slot: keyOf(slot), reason: res ? (res.reason || 'ng') : 'network' });
+        toStudio(d);
       });
   }
 
-  function injectForm() {
+  /* ---------- STUDIOのフォームに同じ内容を入れて送る（資料のメール・社内通知はSTUDIOのまま） ---------- */
+  function setInput(el, v) {
+    var proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    var desc = Object.getOwnPropertyDescriptor(proto, 'value');
+    if (desc && desc.set) desc.set.call(el, v); else el.value = v;
+    el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function toStudio(d) {
+    st.busy = true; syncFoot();
+    if (TEST) { setTimeout(function () { location.href = '/document/thanks'; }, 400); return; }
+    var f = sform && document.contains(sform) ? sform : findStudioForm();
+    var get = function (n) { return f && f.querySelector('[name="' + n + '"]'); };
+    var map = { 'お名前': d.name, '会社名・屋号': d.company, 'メールアドレス': d.email, '電話番号': d.tel };
+    var miss = !f || Object.keys(map).some(function (n) { return !get(n); });
+    if (miss) return failStudio('form');
+    Object.keys(map).forEach(function (n) { setInput(get(n), map[n]); });
+    var ck = get('営業確認'); if (ck && !ck.checked) ck.click();
+    var b = f.querySelector('button[type="submit"], button:not([type]), input[type="submit"]');
+    if (!b) return failStudio('button');
+    b.click();
+    // STUDIO側の送信が通らずページが変わらないとき
+    setTimeout(function () { if (path() === '/document' && st.busy) failStudio('timeout'); }, 15000);
+  }
+  function failStudio(why) {
+    st.busy = false;
+    var saved = ss.get(KEY);
+    if (saved && JSON.parse(saved).kind === 'booked') { // 予約は済んでいる＝この場で予約の結果を見せる
+      var host = document.createElement('div'); card.replaceWith(host); card = null; renderDone(host, true);
+      try { var h = byId('esjDone'); h.insertAdjacentHTML('beforeend', '<p class="mail">※資料の送信がうまくいかなかった可能性があります。資料が届かない場合は、担当者にお申し付けください。</p>'); } catch (_) {}
+      return;
+    }
+    syncFoot();
+    var n = $('[data-note]'); if (n) n.textContent = '送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。（' + why + '）';
+  }
+
+  /* ---------- ページの組み替え：特典の紹介を隠し、STUDIOのフォームの場所にこのフォームを出す ---------- */
+  function findStudioForm() {
     var em = document.querySelector('form input[name="メールアドレス"]');
-    if (!em) return;
-    var f = em.closest('form');
-    // 4つの欄（名前が変わっていたら入れない＝予約だけ抜け落ちるのを防ぐ）
-    if (!['お名前', '会社名・屋号', '電話番号'].every(function (n) { return f.querySelector('[name="' + n + '"]'); })) return;
-    if (card && f.contains(card)) return;        // もう入っている
-    form = f;
-    var tel = form.querySelector('[name="電話番号"]');
-    var anchor = (tel && (tel.closest('label') || tel.parentElement)) || em.closest('label');
-    if (!anchor || anchor.parentElement !== form) { anchor = null; for (var c = (tel || em); c && c.parentElement; c = c.parentElement) { if (c.parentElement === form) { anchor = c; break; } } }
-    if (!anchor) return;
+    var f = em && em.closest('form');
+    if (!f || !['お名前', '会社名・屋号', '電話番号'].every(function (n) { return f.querySelector('[name="' + n + '"]'); })) return null;
+    return f;
+  }
+  function imp(el, k, v) { if (el && el.style.getPropertyValue(k) !== v) el.style.setProperty(k, v, 'important'); }
+  function injectForm() {
+    var f = findStudioForm(); if (!f) return;
+    var right = f.parentElement, cardBox = right && right.parentElement;
+    if (!right || !cardBox) return;
     var first = !card;
-    if (first) { card = document.createElement('div'); card.className = 'esjc'; card.id = 'esjConsult'; card.innerHTML = cardHTML(); bindCard(); }
-    anchor.insertAdjacentElement('afterend', card);
+    if (first) { card = document.createElement('div'); card.className = 'esjf'; card.id = 'esjForm'; card.innerHTML = formHTML(); bindForm(); }
+    if (!right.contains(card)) right.insertBefore(card, right.firstChild);
+    sform = f;
+    if (!f.hasAttribute('data-esj-off')) f.setAttribute('data-esj-off', '');
+    [].slice.call(right.children).forEach(function (c) { if (c !== card && c !== f && !c.hasAttribute('data-esj-hide')) c.setAttribute('data-esj-hide', ''); }); // STUDIOの注意書き（フォームの下）
+    // 左の列：見出し（資料請求フォーム／Document）だけ残し、特典（7点セット）の紹介を隠す
+    var left = [].slice.call(cardBox.children).find(function (c) { return c !== right; });
+    if (left) {
+      [].slice.call(left.children).forEach(function (c, i) { if (i > 0 && !c.hasAttribute('data-esj-hide')) c.setAttribute('data-esj-hide', ''); });
+      var t = [].slice.call(left.querySelectorAll('p, h1, h2')).find(function (p) { return p.textContent.trim() === '資料請求フォーム'; });
+      if (t) t.textContent = '資料請求・無料相談';
+      imp(left, 'width', '100%'); imp(left, 'max-width', '640px');
+    }
+    // 2列 → 1列（PCでも中央にフォーム）
+    imp(cardBox, 'flex-direction', 'column'); imp(cardBox, 'align-items', 'center');
+    imp(right, 'width', '100%'); imp(right, 'max-width', '640px');
     if (first) {
-      ss.del(KEY);
       setConsult(CONSULT_FROM_URL, false);
+      if (CONSULT_FROM_URL) setTimeout(function () { scrollToEl(card); }, 600);
       loadSlots();
-      if (CONSULT_FROM_URL) setTimeout(function () { var top = form.getBoundingClientRect().top + scrollY - 90; scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }, 700);
-    } else { setConsult(st.consult, false); paint(); }
+      syncFoot();
+    }
   }
 
   /* ================= お礼ページ（/document/thanks） ================= */
@@ -419,19 +514,13 @@
   }, true);
 
   /* ================= 動かす（STUDIOはページの切り替えで中身を描き直すので、見張って入れ直す） ================= */
-  var clickBound = false;
   function tick() {
     var p = path();
     rewriteLinks();
     if (p === '/document') { addCss(); testBadge(); injectForm(); }
     else if (p === '/document/thanks') { addCss(); testBadge(); injectThanks(); }
-    // 送信ボタンの見張りは、STUDIOの「入力漏れの一括表示」「営業メール対策」より後に付ける（あちらで止めた送信は予約しない）
-    if (!clickBound && document.readyState === 'complete') {
-      clickBound = true;
-      document.addEventListener('click', onSubmitClick, true);
-    }
   }
-  setInterval(tick, 500);
-  if (document.readyState === 'complete') tick(); else addEventListener('load', function () { setTimeout(tick, 50); });
+  setInterval(tick, 400);
+  if (document.readyState !== 'loading') tick(); else document.addEventListener('DOMContentLoaded', tick);
   setInterval(function () { if (card && st.consult && document.visibilityState === 'visible' && !st.busy) loadSlots(); }, 3 * 60 * 1000);
 })();
