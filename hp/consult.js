@@ -116,6 +116,7 @@
     '.esjf .note:empty{display:none}',
     'form[data-esj-off]{position:absolute!important;left:-10000px!important;top:0!important;width:300px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}',
     '[data-esj-hide]{display:none!important}',
+    '@media (max-width:540px){[data-esj-card]{padding:22px 8px 8px!important;width:calc(100% - 16px)!important;max-width:none!important;border-radius:20px!important}[data-esj-right]{padding:20px 14px 22px!important;border-radius:14px!important}[data-esj-card]>[data-esj-left]{padding:0 12px!important}}',
     '.esj-toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);opacity:0;z-index:2147483000;background:#0f2233;color:#fff;font:500 13px/1.5 "Noto Sans JP",sans-serif;padding:10px 14px;border-radius:4px;max-width:88vw;text-align:center;transition:opacity .2s;pointer-events:none}',
     '.esj-toast.on{opacity:1}',
     '.esj-test{position:fixed;top:0;left:0;right:0;z-index:2147483000;background:#e65100;color:#fff;font-size:12px;text-align:center;padding:3px;font-family:sans-serif}',
@@ -429,6 +430,9 @@
     }
     // 2列 → 1列（PCでも中央にフォーム）
     imp(cardBox, 'flex-direction', 'column'); imp(cardBox, 'align-items', 'center');
+    if (!cardBox.hasAttribute('data-esj-card')) cardBox.setAttribute('data-esj-card', '');
+    if (!right.hasAttribute('data-esj-right')) right.setAttribute('data-esj-right', '');
+    if (left && !left.hasAttribute('data-esj-left')) left.setAttribute('data-esj-left', '');
     imp(right, 'width', '100%'); imp(right, 'max-width', '640px');
     if (first) {
       setConsult(CONSULT_FROM_URL, false);
