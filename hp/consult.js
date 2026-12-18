@@ -59,7 +59,7 @@
     '.esjf .fl input:focus,.esjf .fl textarea:focus,.esjf .fl select:focus{outline:none;border-color:var(--key);background:#fff}',
     '.esjf .fl input::placeholder,.esjf .fl textarea::placeholder{color:#b6bfc7}',
     '.esjf .er{display:none;font-size:11.5px;color:var(--red);margin:4px 0 0}',
-    '.esjf .bad .er{display:block}.esjf .fl.bad input{border-color:var(--red);background:#fff}',
+    '.esjf .bad .er{display:block}.esjf .fl.bad input,.esjf .fl.bad textarea{border-color:var(--red);background:#fff}',
     '.esjf .more{justify-self:start;border:none;background:none;color:var(--key);font:600 12.5px "Noto Sans JP",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}',
     '.esjf .more[hidden],.esjf .morefl[hidden],.esjf [hidden]{display:none!important}',
     '.esjf .morefl{display:grid;gap:12px}',
@@ -155,11 +155,11 @@
       '<div class="fl" data-f="tel"><label for="ef-tel">電話番号<em>必須</em></label><input id="ef-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="例）09012345678"><p class="er">番号を確認してください</p></div>' +
       '</div>' +
       '<div class="fl" data-f="email"><label for="ef-email">メールアドレス<em>必須</em></label><input id="ef-email" type="email" inputmode="email" autocomplete="email" placeholder="例）info@example.com"><p class="er">メールアドレスを確認してください</p></div>' +
-      '<button type="button" class="more" data-more>＋ SNSのURL・ご相談内容など（任意）</button>' +
+      '<div class="fl" data-f="note"><label for="ef-note">ご相談内容・当日聞きたいこと<em>必須</em></label><textarea id="ef-note" rows="2" maxlength="500" placeholder="例）集客につながるTikTok運用について相談したい"></textarea><p class="er">ご相談内容を入れてください</p></div>' +
+      '<button type="button" class="more" data-more>＋ SNSのURL・お電話の時間帯（任意）</button>' +
       '<div class="morefl" data-morefl hidden>' +
       '<div class="fl"><label for="ef-link">TikTok・InstagramなどのURL<em class="opt">任意</em></label><input id="ef-link" type="url" inputmode="url" autocomplete="url" placeholder="https://"></div>' +
       '<div class="fl"><label for="ef-calltime">お電話がつながりやすい時間帯<em class="opt">任意</em></label><select id="ef-calltime"><option value="">指定なし</option><option>平日 10〜12時</option><option>平日 12〜15時</option><option>平日 15〜18時</option><option>平日 18時以降</option></select></div>' +
-      '<div class="fl"><label for="ef-note">ご相談内容・当日聞きたいこと<em class="opt">任意</em></label><textarea id="ef-note" rows="2" maxlength="500"></textarea></div>' +
       '</div>' +
       '<div class="consult" data-consultbox>' +
       '<label class="consult-hd"><input type="checkbox" data-consult><span><b>無料相談も希望する</b><small>代表の荻原とZoomで60分・無料</small></span><img src="' + CEO + '" alt="" width="36" height="36"></label>' +
@@ -267,13 +267,13 @@
   }
 
   /* ---------- 入力 ---------- */
-  var F = { company: 'ef-company', name: 'ef-name', email: 'ef-email', tel: 'ef-tel' };
+  var F = { company: 'ef-company', name: 'ef-name', email: 'ef-email', tel: 'ef-tel', note: 'ef-note' };
   var normTel = function (s) {
     var x = String(s || '').replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[^\d+]/g, ''); x = x.replace(/(?!^)\+/g, '');
     if (x.indexOf('+81') === 0) x = '0' + x.slice(3).replace(/^0/, ''); else if (/^81\d{9,10}$/.test(x)) x = '0' + x.slice(2); x = x.replace(/\D/g, '');
     if (/^0[5789]0\d{8}$/.test(x)) return x.slice(0, 3) + '-' + x.slice(3, 7) + '-' + x.slice(7); if (/^0\d{9}$/.test(x)) return x.slice(0, 2) + '-' + x.slice(2, 6) + '-' + x.slice(6); return x || String(s || '').trim();
   };
-  var okFn = { company: function (v) { return v.trim().length > 0; }, name: function (v) { return v.trim().length > 0; }, email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }, tel: function (v) { return /^0\d{9,10}$/.test(normTel(v).replace(/\D/g, '')); } };
+  var okFn = { company: function (v) { return v.trim().length > 0; }, name: function (v) { return v.trim().length > 0; }, email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }, tel: function (v) { return /^0\d{9,10}$/.test(normTel(v).replace(/\D/g, '')); }, note: function (v) { return v.trim().length > 0; } };
   function formOk(mark) {
     var all = true;
     Object.keys(F).forEach(function (k) { var el = byId(F[k]), fl = el.closest('.fl'), ok = okFn[k](el.value); if (mark) fl.classList.toggle('bad', !ok); if (!ok) all = false; });
@@ -320,7 +320,7 @@
     var telEl = byId('ef-tel'); if (telEl.value) telEl.value = normTel(telEl.value);
     var ok = formOk(true), ns = $('[data-nosales]').checked;
     $('[data-salesbox]').classList.toggle('bad', !ns);
-    if (!ok || !ns) { var bad = card.querySelector('.fl.bad input') || $('[data-salesbox].bad input'); if (bad) { scrollToEl(bad.closest('.fl, [data-salesbox]')); bad.focus({ preventScroll: true }); } return; }
+    if (!ok || !ns) { var bad = card.querySelector('.fl.bad input,.fl.bad textarea') || $('[data-salesbox].bad input'); if (bad) { scrollToEl(bad.closest('.fl, [data-salesbox]')); bad.focus({ preventScroll: true }); } return; }
     var d = fields();
     if (isSales(d)) {
       if (window.confirm('営業・勧誘・各種ご提案は、このフォームではお断りしております。\n\n営業・ご提案の方は、専用の「営業・ご提案窓口」からお送りください。\n窓口のページを開きますか？\n\n（TikTok運用などのご相談の方は「キャンセル」を押し、URLや配信停止のご案内を含めずにお送りください）')) location.href = '/proposal';
