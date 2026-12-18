@@ -170,7 +170,7 @@
       '<div class="salesbox" data-salesbox><p class="sales">※本フォームはサービスのご相談専用です。営業・勧誘・各種ご提案はお断りしております。<br><a href="/proposal">営業・ご提案の方は「営業・ご提案窓口」へ</a></p>' +
       '<label class="chk"><input type="checkbox" data-nosales><span>営業・勧誘目的ではないことを確認しました<em>必須</em></span></label><p class="er">チェックを入れてください</p></div>' +
       '<div aria-hidden="true" style="position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden"><label>FAX番号<input type="text" data-fax tabindex="-1" autocomplete="off"></label></div>' +
-      '<p class="legal">送信により<a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとみなします。しつこい営業はいたしません。</p>' +
+      '<p class="legal">送信により<a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとみなします。</p>' +
       '<button type="button" class="cta-main" data-submit>無料で資料を受け取る</button>' +
       '<p class="note" data-note></p>' +
       '</form>';
