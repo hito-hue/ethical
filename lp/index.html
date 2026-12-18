@@ -499,7 +499,7 @@ footer .fnav a:hover{color:var(--ink);border-color:var(--hair)}
 .fl input:focus,.fl textarea:focus{outline:none;border-color:var(--key);background:#fff}
 .fl input::placeholder,.fl textarea::placeholder{color:#b6bfc7}
 .fl .er{display:none;font-size:11.5px;color:var(--bk-red);margin-top:4px}
-.fl.bad input{border-color:var(--bk-red);background:#fff}
+.fl.bad input,.fl.bad textarea{border-color:var(--bk-red);background:#fff}
 .fl.bad .er{display:block}
 .more{justify-self:start;border:none;background:none;color:var(--key);font:600 12.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
 .more[hidden]{display:none}
@@ -1069,11 +1069,11 @@ lazyPosters();
           <div class="fl"><label for="b-tel">電話番号<em>必須</em></label><input id="b-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="例）09012345678" required><p class="er">番号を確認してください</p></div>
         </div>
         <div class="fl"><label for="b-email">メールアドレス<em>必須</em></label><input id="b-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="例）info@example.com" required><p class="er">メールアドレスを確認してください</p></div>
-        <button type="button" class="more" id="moreBtn">＋ SNSのURL・ご相談内容など（任意）</button>
+        <div class="fl"><label for="b-note">ご相談内容・当日聞きたいこと<em>必須</em></label><textarea id="b-note" name="note" rows="2" maxlength="500" placeholder="例）集客につながるTikTok運用について相談したい" required></textarea><p class="er">ご相談内容を入れてください</p></div>
+        <button type="button" class="more" id="moreBtn">＋ SNSのURL・お電話の時間帯（任意）</button>
         <div id="moreFl" hidden>
           <div class="fl"><label for="b-link">TikTok・InstagramなどのURL<em class="opt">任意</em></label><input id="b-link" name="url" type="url" inputmode="url" autocomplete="url" placeholder="https://"></div>
           <div class="fl"><label for="b-calltime">お電話がつながりやすい時間帯<em class="opt">任意</em></label><select id="b-calltime"><option value="">指定なし</option><option>平日 10〜12時</option><option>平日 12〜15時</option><option>平日 15〜18時</option><option>平日 18時以降</option></select></div>
-          <div class="fl"><label for="b-note">ご相談内容・当日聞きたいこと<em class="opt">任意</em></label><textarea id="b-note" name="note" rows="2" maxlength="500"></textarea></div>
         </div>
         <!-- 無料相談（チェックした人にだけ日時を出す） -->
         <div class="consult" id="consultBox">
@@ -1265,11 +1265,11 @@ lazyPosters();
   addEventListener('keydown',e=>{ if(e.key==='Escape'&&!st.busy&&sheet.classList.contains('on')) closeSheet(); });
 
   /* ---------- 入力 ---------- */
-  const F={company:'b-company',name:'b-name',email:'b-email',tel:'b-tel'};
+  const F={company:'b-company',name:'b-name',email:'b-email',tel:'b-tel',note:'b-note'};
   const normTel=s=>{let x=String(s||'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[^\d+]/g,'');x=x.replace(/(?!^)\+/g,'');
     if(x.startsWith('+81'))x='0'+x.slice(3).replace(/^0/,'');else if(/^81\d{9,10}$/.test(x))x='0'+x.slice(2);x=x.replace(/\D/g,'');
     if(/^0[5789]0\d{8}$/.test(x))return x.slice(0,3)+'-'+x.slice(3,7)+'-'+x.slice(7);if(/^0\d{9}$/.test(x))return x.slice(0,2)+'-'+x.slice(2,6)+'-'+x.slice(6);return x||String(s||'').trim();};
-  const okFn={company:v=>v.trim().length>0,name:v=>v.trim().length>0,email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),tel:v=>/^0\d{9,10}$/.test(normTel(v).replace(/\D/g,''))};
+  const okFn={company:v=>v.trim().length>0,name:v=>v.trim().length>0,email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),tel:v=>/^0\d{9,10}$/.test(normTel(v).replace(/\D/g,'')),note:v=>v.trim().length>0};
   function formOk(mark){
     let all=true;
     for(const k in F){const el=document.getElementById(F[k]),fl=el.closest('.fl'),ok=okFn[k](el.value);
@@ -1335,7 +1335,7 @@ lazyPosters();
     if(st.busy) return;
     if(st.step==='done'){ if(st.done&&st.done.line){ location.href=st.done.line; return; } return closeSheet(); }
     const telEl=document.getElementById('b-tel'); if(telEl.value) telEl.value=normTel(telEl.value);
-    if(!formOk(true)){ const bad=document.querySelector('#bkForm .fl.bad input'); if(bad){ bad.focus(); scrollToEl(bad.closest('.fl')); } return; }
+    if(!formOk(true)){ const bad=document.querySelector('#bkForm .fl.bad input,#bkForm .fl.bad textarea'); if(bad){ bad.focus(); scrollToEl(bad.closest('.fl')); } return; }
     if(st.consult&&st.state==='loading') return;
     const d=fields();
     if(!booking()) return submitDoc(d);
