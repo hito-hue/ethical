@@ -748,7 +748,7 @@ b.addEventListener('click',function(){if(v.muted){v.muted=false;v.currentTime=0;
     <a href="privacy.html">プライバシーポリシー</a>
     <a href="#cta">資料請求・無料相談</a>
   </nav>
-  <p style="margin-top:18px">© エシカル・スカイジャパン株式会社</p>
+  <p style="margin-top:18px;line-height:1.9">エシカル・スカイジャパン株式会社<br>代表取締役 荻原 空<br>〒160-0023 東京都新宿区西新宿3丁目3番13号 西新宿水間ビル2F<br>TEL 080-7152-0315／info@ethicalskyjapan.com</p><p style="margin-top:12px">© エシカル・スカイジャパン株式会社</p>
 </footer>
 
 <div class="sticky" id="sticky">
@@ -821,7 +821,7 @@ document.querySelectorAll('.flow .steps,.flow .s').forEach(el=>io2.observe(el));
   let _partialSent='';
   const sendPartial=(extra)=>{
     const p=Object.assign(collect(),extra||{});
-    if(!p.email && !p.phone && !(extra&&extra.converted)) return;   // 連絡先なしは記録しない
+    if(!(extra&&extra.converted)) return;   // 送信ボタンを押した人の分だけ送る
     const sig=p.name+'|'+p.email+'|'+p.phone+'|'+p.link+'|'+(p.converted?'1':'');
     if(sig===_partialSent) return;                                   // 変化なしなら送らない
     _partialSent=sig;
@@ -1292,7 +1292,7 @@ lazyPosters();
   const normP=s=>{let x=String(s||'').replace(/\D/g,'');if(x.startsWith('81'))x='0'+x.slice(2);return x;};
   let _ps='',_pt=null;
   function sendPartial(extra){
-    if(TEST||!L.partial) return;
+    if(TEST||!L.partial||!(extra&&extra.converted)) return;   // 送信ボタンを押した人の分だけ送る
     const d=fields(); const p=Object.assign({sid:SID,name:d.name,company:d.company,email:d.email,phone:d.phone,link:d.link,source:'ethical-lp'},extra||{});
     if(!p.email&&!p.phone&&!(extra&&extra.converted)) return;
     const sig=[p.name,p.email,p.phone,p.link,p.converted?'1':''].join('|'); if(sig===_ps) return; _ps=sig;
